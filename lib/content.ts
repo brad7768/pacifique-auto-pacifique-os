@@ -5,19 +5,19 @@ export type Service = { key: string; icon: LucideIcon; title: string; promise: s
 /** Les 6 métiers — textes issus du site publié, reformulés pour être courts et clairs. */
 export const SERVICES: Service[] = [
   {
-    key: 'agregats', icon: Mountain, title: 'Agrégats RAZEL', href: '/solutions/agregats/', cta: 'Commander des agrégats',
+    key: 'agregats', icon: Mountain, title: 'Gravier, gravats & sable', href: '/solutions/agregats/', cta: 'Commander des agrégats',
     promise: '1 tonne achetée = 1 tonne livrée. Sans tricherie sur le tonnage.',
-    points: ['Gravier 5/16, 16/25, 0/31, 10/15, 10/14', 'Sable de carrière', 'Enlèvement ou livraison sur chantier'],
+    points: ['Gravier 5/16, 16/25, 0/31, 10/15, 10/14', 'Gravats et sable de carrière', 'Livraison sur chantier ou enlèvement'],
+  },
+  {
+    key: 'pieces', icon: Package, title: 'Pièces de rechange', href: '/solutions/pieces-services/', cta: 'Trouver une pièce',
+    promise: 'Pièces d’origine pour camions et voitures, en stock à Douala.',
+    points: ['WABCO, MAHLE, BPW, Ren-Par', 'Stock renouvelé en permanence', 'Conseil sur la bonne référence'],
   },
   {
     key: 'vehicules', icon: Truck, title: 'Véhicules', href: '/solutions/vehicules/', cta: 'Voir les véhicules',
     promise: 'Des poids lourds neufs, choisis pour les chantiers exigeants.',
     points: ['SINOTRUK HOHAN 8×4 porteur benne', 'Mercedes-Benz, Volvo, DAF, Renault Trucks', 'Livraison via CFAO Mobility'],
-  },
-  {
-    key: 'pieces', icon: Package, title: "Pièces d'origine", href: '/solutions/pieces-services/', cta: 'Trouver une pièce',
-    promise: 'Uniquement des pièces certifiées d’origine, en stock à Douala.',
-    points: ['WABCO, MAHLE, BPW, Ren-Par', 'Stock renouvelé en permanence', 'Conseil sur la bonne référence'],
   },
   {
     key: 'maintenance', icon: Wrench, title: 'Maintenance', href: '/solutions/maintenance/', cta: 'Planifier une intervention',

@@ -23,10 +23,10 @@ export type NavGroup = { label: string; href: string; items?: NavItem[] };
 export const NAV: NavGroup[] = [
   {
     label: 'Solutions', href: '/solutions/', items: [
+      { label: 'Agrégats RAZEL', href: '/solutions/agregats/', desc: 'Gravier et sable livrés sur chantier' },
       { label: 'Véhicules', href: '/solutions/vehicules/', desc: 'Camions SINOTRUK, Mercedes-Benz et plus' },
       { label: 'Pièces & services', href: '/solutions/pieces-services/', desc: "Pièces d'origine certifiées" },
       { label: 'Maintenance', href: '/solutions/maintenance/', desc: 'Entretien préventif et curatif' },
-      { label: 'Agrégats RAZEL', href: '/solutions/agregats/', desc: 'Gravier et sable de carrière' },
       { label: 'Financement', href: '/solutions/financement/', desc: 'Avec Alios Finance, 36 ou 48 mois' },
       { label: 'Négoce international', href: '/solutions/negoce/', desc: 'Import, export et douane' },
     ],

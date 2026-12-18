@@ -5,6 +5,11 @@ export type Service = { key: string; icon: LucideIcon; title: string; promise: s
 /** Les 6 métiers — textes issus du site publié, reformulés pour être courts et clairs. */
 export const SERVICES: Service[] = [
   {
+    key: 'agregats', icon: Mountain, title: 'Agrégats RAZEL', href: '/solutions/agregats/', cta: 'Commander des agrégats',
+    promise: '1 tonne achetée = 1 tonne livrée. Sans tricherie sur le tonnage.',
+    points: ['Gravier 5/16, 16/25, 0/31, 10/15, 10/14', 'Sable de carrière', 'Enlèvement ou livraison sur chantier'],
+  },
+  {
     key: 'vehicules', icon: Truck, title: 'Véhicules', href: '/solutions/vehicules/', cta: 'Voir les véhicules',
     promise: 'Des poids lourds neufs, choisis pour les chantiers exigeants.',
     points: ['SINOTRUK HOHAN 8×4 porteur benne', 'Mercedes-Benz, Volvo, DAF, Renault Trucks', 'Livraison via CFAO Mobility'],
@@ -18,11 +23,6 @@ export const SERVICES: Service[] = [
     key: 'maintenance', icon: Wrench, title: 'Maintenance', href: '/solutions/maintenance/', cta: 'Planifier une intervention',
     promise: 'Entretien préventif et curatif pour réduire vos immobilisations.',
     points: ['Diagnostic et réparation', 'Techniciens qualifiés poids lourds', 'Interventions d’urgence'],
-  },
-  {
-    key: 'agregats', icon: Mountain, title: 'Agrégats RAZEL', href: '/solutions/agregats/', cta: 'Commander des agrégats',
-    promise: '1 tonne achetée = 1 tonne livrée. Sans tricherie sur le tonnage.',
-    points: ['Gravier 5/16, 16/25, 0/31, 10/15, 10/14', 'Sable de carrière', 'Enlèvement ou livraison sur chantier'],
   },
   {
     key: 'financement', icon: Landmark, title: 'Financement', href: '/solutions/financement/', cta: 'Étudier un financement',

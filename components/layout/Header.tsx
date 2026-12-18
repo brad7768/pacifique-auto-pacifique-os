@@ -14,7 +14,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    const on = () => setScrolled(window.scrollY > 40);
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
@@ -28,6 +28,8 @@ export function Header() {
   }, [mobile]);
 
   const active = (href: string) => href !== '/' && path.startsWith(href);
+  // Sur l'accueil, l'en-tête est transparent au-dessus de l'image tant qu'on n'a pas défilé.
+  const over = path === '/' && !scrolled && !open;
 
   return (
     <>
@@ -39,9 +41,9 @@ export function Header() {
           </a>
         </div>
       </div>
-      <header className={cn('sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-[border-color,box-shadow] duration-300', scrolled ? 'border-line shadow-[0_8px_24px_-20px_rgba(9,24,58,.5)]' : 'border-transparent')}>
+      <header className={cn('sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow,color] duration-500', over ? 'border-white/10 bg-transparent text-white' : 'bg-white/95 text-ink backdrop-blur', scrolled ? 'border-line shadow-[0_8px_24px_-20px_rgba(9,24,58,.5)]' : !over && 'border-transparent')}>
         <div className="wrap flex h-[76px] items-center justify-between gap-8">
-          <Link href="/" aria-label="Pacifique Auto, accueil"><Logo /></Link>
+          <Link href="/" aria-label="Pacifique Auto, accueil"><Logo light={over} /></Link>
 
           <nav className="hidden h-full items-stretch xl:flex" aria-label="Navigation principale" onMouseLeave={() => setOpen(null)}>
             {NAV.map((g) => (
@@ -50,7 +52,7 @@ export function Header() {
                   href={g.href}
                   aria-expanded={g.items ? open === g.label : undefined}
                   onFocus={() => setOpen(g.items ? g.label : null)}
-                  className={cn('relative flex items-center gap-1 whitespace-nowrap px-2.5 text-[14px] font-medium transition-colors xl:px-3.5', active(g.href) ? 'text-red' : 'text-ink hover:text-red')}
+                  className={cn('relative flex items-center gap-1 whitespace-nowrap px-2.5 text-[14px] font-medium transition-colors xl:px-3.5', active(g.href) ? 'text-red' : over ? 'text-white/90 hover:text-white' : 'text-ink hover:text-red')}
                 >
                   {g.label}
                   {g.items && <ChevronDown className={cn('h-3.5 w-3.5 transition-transform duration-300', open === g.label && 'rotate-180')} />}
@@ -74,7 +76,7 @@ export function Header() {
 
           <div className="flex items-center gap-3">
             <Link href="/contact/#devis" className="btn-primary hidden h-11 px-5 sm:inline-flex">Demander un devis</Link>
-            <button aria-label={mobile ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={mobile} aria-controls="menu-mobile" onClick={() => setMobile((m) => !m)} className="grid h-11 w-11 place-items-center rounded text-ink xl:hidden">
+            <button aria-label={mobile ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={mobile} aria-controls="menu-mobile" onClick={() => setMobile((m) => !m)} className={cn('grid h-11 w-11 place-items-center rounded xl:hidden', over ? 'text-white' : 'text-ink')}>
               {mobile ? <X /> : <Menu />}
             </button>
           </div>

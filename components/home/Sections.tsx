@@ -32,30 +32,34 @@ export function Stats() {
 
 export function Solutions() {
   return (
-    <section id="solutions" className="section scroll-mt-24 bg-paper">
-      <div className="wrap">
-        <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-          <div data-reveal>
-            <p className="eyebrow">Nos solutions</p>
-            <h2 className="h2 mt-4 max-w-2xl text-navy-900">Tout ce dont vos opérations ont besoin, au même endroit</h2>
-          </div>
-          <p data-reveal style={d(100)} className="lead max-w-sm">Six métiers complémentaires, un seul interlocuteur, à Douala.</p>
+    <section id="solutions" className="scroll-mt-24 bg-white py-24 md:py-36">
+      <div className="wrap grid gap-14 lg:grid-cols-[0.75fr_1.25fr]">
+        <div data-reveal className="lg:sticky lg:top-36 lg:self-start">
+          <p className="eyebrow">Nos solutions</p>
+          <h2 className="h2 mt-5 text-navy-900">Six métiers.<br />Un seul partenaire.</h2>
+          <p className="lead mt-6 max-w-sm">Tout ce dont vos chantiers, vos flottes et vos approvisionnements ont besoin, réuni à Douala.</p>
+          <Link href="/solutions/" className="link-arrow mt-10">Toutes nos solutions <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="border-t border-navy-900">
           {SERVICES.map((s, i) => (
-            <Link key={s.key} href={s.href} data-reveal style={d((i % 3) * 90)} className="group relative flex flex-col bg-white p-8 transition-colors duration-500 hover:bg-navy-900 md:p-10">
-              <div className="flex items-start justify-between">
-                <s.icon className="h-9 w-9 text-red transition-colors duration-500" strokeWidth={1.4} />
-                <ArrowUpRight className="h-5 w-5 text-ink-3 transition duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-              </div>
-              <h3 className="h3 mt-8 text-navy-900 transition-colors duration-500 group-hover:text-white">{s.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-2 transition-colors duration-500 group-hover:text-white/70">{s.promise}</p>
-              <ul className="mt-6 space-y-2 border-t border-line pt-6 text-[14px] text-ink-2 transition-colors duration-500 group-hover:border-white/10 group-hover:text-white/70">
-                {s.points.map((p) => <li key={p} className="flex gap-2"><span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-red" />{p}</li>)}
-              </ul>
-            </Link>
+            <li key={s.key} data-reveal style={d(60)}>
+              <Link href={s.href} className="group relative grid grid-cols-[48px_1fr_auto] items-start gap-x-4 border-b border-line py-9 md:grid-cols-[72px_1fr_auto] md:py-11">
+                <span className="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left scale-x-0 bg-red transition-transform duration-700 ease-out group-hover:scale-x-100" />
+                <span className="pt-2 font-display text-[15px] font-medium tabular-nums text-ink-3">0{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-[34px] font-semibold leading-[1.02] tracking-[-0.03em] text-navy-900 transition-colors duration-500 group-hover:text-red md:text-[52px]">{s.title}</h3>
+                  <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-2">{s.promise}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {s.points.map((p) => <li key={p} className="rounded-full border border-line px-3.5 py-1.5 text-[13px] text-ink-2">{p}</li>)}
+                  </ul>
+                </div>
+                <span className="mt-2 grid h-12 w-12 place-items-center rounded-full border border-line text-navy-900 transition duration-500 group-hover:border-red group-hover:bg-red group-hover:text-white md:h-14 md:w-14">
+                  <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:rotate-45" />
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -65,23 +69,22 @@ export function Chain() {
   const steps = ['Importer', 'Équiper', 'Financer', 'Approvisionner', 'Entretenir', 'Livrer'];
   const det = ['Négoce et douane', 'Camions neufs', 'Alios Finance', "Pièces d'origine", 'Maintenance', 'Agrégats sur chantier'];
   return (
-    <section className="section bg-white">
+    <section className="relative overflow-hidden bg-navy-950 py-24 text-white md:py-36">
       <div className="wrap">
-        <div data-reveal className="max-w-2xl">
-          <p className="eyebrow">Une chaîne intégrée</p>
-          <h2 className="h2 mt-4 text-navy-900">Du port au chantier, nous gérons chaque étape</h2>
-          <p className="lead mt-5">Moins d&apos;intermédiaires, des délais tenus et un seul responsable si quelque chose doit être corrigé.</p>
+        <div data-reveal className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <h2 className="font-display text-[clamp(44px,7vw,112px)] font-semibold leading-[0.92] tracking-[-0.04em]">Du port<br />au chantier<span className="text-red">.</span></h2>
+          <p className="max-w-sm text-[17px] leading-relaxed text-white/65">Une chaîne intégrée : moins d&apos;intermédiaires, des délais tenus et un seul responsable à chaque étape.</p>
         </div>
-        <div data-reveal className="relative mt-16">
-          <div className="absolute left-0 right-0 top-[7px] hidden h-px bg-line md:block" />
+        <div data-reveal className="relative mt-20">
+          <div className="absolute left-0 right-0 top-[7px] hidden h-px bg-white/15 md:block" />
           <div className="grow-x absolute left-0 right-0 top-[7px] hidden h-px bg-red md:block" />
-          <ol className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-6">
-            {steps.map((s, i) => (
-              <li key={s} className="relative">
-                <span className="block h-[15px] w-[15px] rounded-full border-2 border-red bg-white" />
-                <span className="mt-6 block font-display text-[13px] font-semibold tracking-[0.14em] text-ink-3">0{i + 1}</span>
-                <span className="mt-1 block font-display text-[22px] font-semibold tracking-[-0.02em] text-navy-900">{s}</span>
-                <span className="mt-1 block text-[14px] text-ink-2">{det[i]}</span>
+          <ol className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-6">
+            {steps.map((st, i) => (
+              <li key={st} className="relative">
+                <span className="block h-[15px] w-[15px] rounded-full border-2 border-red bg-navy-950" />
+                <span className="mt-7 block font-display text-[13px] font-medium tracking-[0.18em] text-white/40">0{i + 1}</span>
+                <span className="mt-2 block font-display text-[24px] font-semibold tracking-[-0.02em] lg:text-[28px]">{st}</span>
+                <span className="mt-1 block text-[14px] text-white/55">{det[i]}</span>
               </li>
             ))}
           </ol>
@@ -92,38 +95,30 @@ export function Chain() {
 }
 
 export function Aggregates() {
-  const grains = ['5/16', '16/25', '0/31', '10/15', '10/14'];
+  const grains = ['5/16', '16/25', '0/31', '10/15', '10/14', 'Sable'];
   return (
-    <section className="relative overflow-hidden bg-navy-900 text-white">
-      <div className="wrap section grid gap-14 lg:grid-cols-2 lg:items-center">
-        <div data-reveal>
-          <p className="eyebrow">Agrégats RAZEL</p>
-          <h2 className="h2 mt-4">1 tonne achetée.<br /><span className="text-red">1 tonne livrée.</span></h2>
-          <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/70">
-            Gravier et sable de carrière produits exclusivement par RAZEL. Enlèvement direct à la carrière ou livraison par nos camions, sans tricherie sur le tonnage.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/contact/?service=agregats#devis" className="btn-primary">Commander des agrégats <ArrowRight className="h-4 w-4" /></Link>
-          </div>
+    <section className="bg-white py-24 md:py-36">
+      <div className="wrap">
+        <div data-reveal className="flex items-center justify-between gap-6">
+          <p className="eyebrow">Agrégats RAZEL · notre engagement</p>
+          <Link href="/solutions/agregats/" className="link-arrow hidden sm:inline-flex">En savoir plus <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div data-reveal style={d(120)} className="grid gap-px overflow-hidden rounded-md border border-white/10 bg-white/10">
-          <div className="bg-navy-900 p-8">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/50">Granulométries disponibles</p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {grains.map((g) => <span key={g} className="rounded border border-white/15 px-4 py-2 font-display text-[22px] font-semibold">{g}</span>)}
-              <span className="rounded border border-white/15 px-4 py-2 font-display text-[22px] font-semibold">Sable</span>
+        <div data-reveal className="mt-10">
+          <h2 className="font-display text-[clamp(54px,11vw,184px)] font-semibold leading-[0.88] tracking-[-0.05em] text-navy-900">
+            1 tonne achetée<span className="text-red">.</span><br /><span className="text-red">1 tonne livrée.</span>
+          </h2>
+        </div>
+        <div className="mt-16 grid gap-12 border-t border-navy-900 pt-10 lg:grid-cols-[1fr_1.2fr]">
+          <p data-reveal className="max-w-md text-[17px] leading-relaxed text-ink-2">
+            Gravier et sable de carrière produits exclusivement par RAZEL. Enlèvement direct à la carrière ou livraison par nos camions, sans tricherie sur le tonnage. Dépôt de Yassa, Douala, dès avril 2026.
+          </p>
+          <div data-reveal style={d(120)}>
+            <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-6">
+              {grains.map((g) => <span key={g} className="bg-white py-6 text-center font-display text-[24px] font-semibold tracking-[-0.02em] text-navy-900">{g}</span>)}
             </div>
-          </div>
-          <div className="grid grid-cols-2 gap-px bg-white/10">
-            <div className="bg-navy-900 p-8">
-              <Truck className="h-6 w-6 text-red" strokeWidth={1.6} />
-              <p className="mt-4 font-semibold">Livraison sur chantier</p>
-              <p className="mt-1 text-[14px] text-white/60">ou enlèvement à la carrière</p>
-            </div>
-            <div className="bg-navy-900 p-8">
-              <CalendarCheck className="h-6 w-6 text-red" strokeWidth={1.6} />
-              <p className="mt-4 font-semibold">Dépôt de Yassa</p>
-              <p className="mt-1 text-[14px] text-white/60">Ouverture en avril 2026</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/contact/?service=agregats#devis" className="btn-primary">Commander des agrégats <ArrowRight className="h-4 w-4" /></Link>
+              <span className="inline-flex items-center gap-2 text-[14px] text-ink-2"><Truck className="h-4 w-4 text-red" /> Livraison sur chantier ou enlèvement</span>
             </div>
           </div>
         </div>
@@ -138,7 +133,7 @@ export function Network() {
       <div className="wrap section grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
         <div data-reveal>
           <p className="eyebrow">Notre présence</p>
-          <h2 className="h2 mt-4">Basés à Douala, au service de tout le Cameroun</h2>
+          <h2 className="mt-5 font-display text-[clamp(40px,5.2vw,76px)] font-semibold leading-[0.95] tracking-[-0.04em]">Basés à Douala.<br />Partout au Cameroun<span className="text-red">.</span></h2>
           <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/70">
             Notre siège de Ngodi Akwa et notre nouveau dépôt de Yassa sont au cœur du premier pôle logistique du pays, au départ des grands axes vers vos chantiers.
           </p>
@@ -158,21 +153,18 @@ export function Network() {
 
 export function Reasons() {
   return (
-    <section className="section bg-white">
-      <div className="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-        <div data-reveal className="lg:sticky lg:top-32 lg:self-start">
-          <p className="eyebrow">Pourquoi Pacifique Auto</p>
-          <h2 className="h2 mt-4 text-navy-900">La confiance se mérite. Nous la construisons depuis 2003.</h2>
-          <Link href="/a-propos/" className="link-arrow mt-8">Notre histoire <ArrowRight className="h-4 w-4" /></Link>
+    <section className="bg-paper py-24 md:py-36">
+      <div className="wrap">
+        <div data-reveal className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <h2 className="h2 max-w-3xl text-navy-900">La confiance se mérite.<br />Nous la construisons depuis 2003.</h2>
+          <Link href="/a-propos/" className="link-arrow">Notre histoire <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div className="divide-y divide-line border-y border-line">
+        <div className="mt-16 grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-2">
           {REASONS.map((r, i) => (
-            <div key={r.n} data-reveal style={d(i * 80)} className="grid grid-cols-[56px_1fr] gap-4 py-8">
-              <span className="font-display text-[20px] font-semibold text-red">{r.n}</span>
-              <div>
-                <h3 className="h3 text-navy-900">{r.t}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{r.d}</p>
-              </div>
+            <div key={r.n} data-reveal style={d((i % 2) * 100)} className="group bg-white p-8 transition-colors duration-500 hover:bg-navy-900 md:p-12">
+              <span className="font-display text-[64px] font-semibold leading-none tracking-[-0.05em] text-red/90 md:text-[88px]">{r.n}</span>
+              <h3 className="mt-8 font-display text-[28px] font-semibold tracking-[-0.025em] text-navy-900 transition-colors duration-500 group-hover:text-white">{r.t}</h3>
+              <p className="mt-3 max-w-md text-[16px] leading-relaxed text-ink-2 transition-colors duration-500 group-hover:text-white/70">{r.d}</p>
             </div>
           ))}
         </div>
@@ -200,20 +192,18 @@ export function Brands() {
   );
 }
 
-export function FinalCta({ title = 'Parlons de votre projet', text = 'Camion, financement, pièces, gravier ou maintenance : notre équipe vous répond sous 24 h ouvrées.' }: { title?: string; text?: string }) {
+export function FinalCta({ title = 'Parlons de votre projet.', text = 'Camion, financement, pièces, gravier ou maintenance : notre équipe vous répond sous 24 h ouvrées.' }: { title?: string; text?: string }) {
   return (
-    <section className="bg-white py-20 md:py-24">
-      <div className="wrap">
-        <div data-reveal className="relative overflow-hidden rounded-md bg-red px-8 py-14 text-white md:px-16">
-          <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-            <div>
-              <h2 className="h2">{title.replace(/ ([?!:])/g, "\u00a0$1")}</h2>
-              <p className="mt-4 max-w-xl text-[17px] text-white/85">{text}</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/contact/#devis" className="btn bg-white text-red hover:bg-navy-900 hover:text-white">Demander un devis <ArrowRight className="h-4 w-4" /></Link>
-              <a href="tel:+237696651116" className="btn-ghost-light">(+237) 696 651 116</a>
-            </div>
+    <section className="relative overflow-hidden bg-red text-white">
+      <div className="wrap py-24 md:py-32">
+        <div data-reveal>
+          <h2 className="max-w-5xl font-display text-[clamp(44px,7.5vw,120px)] font-semibold leading-[0.92] tracking-[-0.045em]">{title.replace(/ ([?!:])/g, '\u00a0$1')}</h2>
+        </div>
+        <div data-reveal style={d(120)} className="mt-12 grid gap-8 border-t border-white/25 pt-8 md:grid-cols-[1fr_auto] md:items-center">
+          <p className="max-w-xl text-[17px] leading-relaxed text-white/85">{text}</p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact/#devis" className="btn bg-white text-red hover:bg-navy-950 hover:text-white">Demander un devis <ArrowRight className="h-4 w-4" /></Link>
+            <a href="tel:+237696651116" className="btn-ghost-light">(+237) 696 651 116</a>
           </div>
         </div>
       </div>

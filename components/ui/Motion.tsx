@@ -35,7 +35,13 @@ export function MotionRoot() {
         el.style.transform = `translate3d(0, ${((r.top + r.height / 2 - vh / 2) * -k).toFixed(1)}px, 0)`;
       });
     };
-    lenis.on('scroll', parallax);
+    // Accueil : progression 0→1 pendant que l'en-tête plein écran quitte l'écran.
+    const fx = () => document.querySelectorAll<HTMLElement>('[data-scrollfx]').forEach((el) => {
+      const p = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / el.offsetHeight));
+      el.style.setProperty('--p', p.toFixed(3));
+    });
+    lenis.on('scroll', () => { parallax(); fx(); });
+    fx();
     parallax();
     return () => { cancelAnimationFrame(raf); lenis.destroy(); document.removeEventListener('click', onClick); };
   }, []);

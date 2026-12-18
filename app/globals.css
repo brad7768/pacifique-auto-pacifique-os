@@ -71,3 +71,10 @@ html.js [data-reveal].in .grow-x { transform: scaleX(1); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 45s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
+
+/* Accueil : recul de caméra au défilement */
+[data-scrollfx] { --p: 0; }
+[data-scrollfx] .hero-frame { clip-path: inset(calc(var(--p) * 5%) calc(var(--p) * 4%) calc(var(--p) * 2%) round calc(var(--p) * 24px)); }
+[data-scrollfx] .hero-photo { transform: scale(calc(1 + var(--p) * 0.12)); transform-origin: 60% 40%; }
+[data-scrollfx] .hero-copy { transform: translateY(calc(var(--p) * -80px)); opacity: calc(1 - var(--p) * 1.4); }
+@media (prefers-reduced-motion: reduce) { [data-scrollfx] { --p: 0 !important; } }

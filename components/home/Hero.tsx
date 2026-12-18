@@ -16,7 +16,7 @@ export function Hero() {
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">
       {/* photo */}
       <div className="absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[62%]">
-        <picture>
+        <picture data-parallax="0.1" className="absolute -inset-y-[12%] inset-x-0 block">
           <source media="(max-width: 800px)" srcSet="/images/hohan-8x4-800.webp" />
           <img src="/images/hohan-8x4-1500.webp" alt="Camion benne SINOTRUK HOHAN 8x4 au dépôt" className="anim-kenburns h-full w-full object-cover object-[60%_45%]" fetchPriority="high" />
         </picture>
@@ -29,9 +29,9 @@ export function Hero() {
         <div className="max-w-xl">
           <p className="eyebrow anim-rise">Douala · Cameroun · depuis 2003</p>
           <h1 className="h1 mt-6 text-white">
-            <span className="anim-rise block" style={{ ['--d' as string]: '80ms' }}>Équiper. Soutenir.</span>
-            <span className="anim-rise block" style={{ ['--d' as string]: '160ms' }}>Faire avancer</span>
-            <span className="anim-rise block" style={{ ['--d' as string]: '240ms' }}>vos opérations<span className="text-red">.</span></span>
+            <span className="block overflow-hidden pb-[0.06em]"><span className="anim-mask block" style={{ ['--d' as string]: '80ms' }}>Équiper. Soutenir.</span></span>
+            <span className="block overflow-hidden pb-[0.06em]"><span className="anim-mask block" style={{ ['--d' as string]: '160ms' }}>Faire avancer</span></span>
+            <span className="block overflow-hidden pb-[0.06em]"><span className="anim-mask block" style={{ ['--d' as string]: '240ms' }}>vos opérations<span className="text-red">.</span></span></span>
           </h1>
           <p className="anim-rise mt-6 text-[17px] leading-relaxed text-white/75 md:text-lg" style={{ ['--d' as string]: '360ms' }}>
             Camions SINOTRUK et Mercedes-Benz, pièces d&apos;origine, maintenance, agrégats RAZEL et financement. Un seul partenaire pour vos chantiers, vos flottes et vos approvisionnements.
@@ -56,7 +56,7 @@ export function Hero() {
           </svg>
           <div className="anim-fade absolute inset-[30%] grid place-items-center rounded-full border border-white/15 bg-navy-950/60 text-center backdrop-blur" style={{ ['--d' as string]: '300ms' }}>
             <div>
-              <div className="font-display text-[34px] font-bold leading-none">1</div>
+              <div className="font-display text-[34px] font-semibold leading-none tracking-[-0.03em]">1</div>
               <div className="mt-1 px-3 text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">partenaire,<br />6 métiers</div>
             </div>
           </div>

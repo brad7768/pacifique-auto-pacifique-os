@@ -25,6 +25,18 @@ export function MotionRoot() {
       if (el) { e.preventDefault(); lenis.scrollTo(el as HTMLElement, { offset: -90 }); }
     };
     document.addEventListener('click', onClick);
+    // Parallaxe légère : l'élément se décale d'une fraction de sa distance au centre de l'écran.
+    const parallax = () => {
+      const vh = window.innerHeight;
+      document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+        const r = el.parentElement!.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const k = parseFloat(el.dataset.parallax || '0.15');
+        el.style.transform = `translate3d(0, ${((r.top + r.height / 2 - vh / 2) * -k).toFixed(1)}px, 0)`;
+      });
+    };
+    lenis.on('scroll', parallax);
+    parallax();
     return () => { cancelAnimationFrame(raf); lenis.destroy(); document.removeEventListener('click', onClick); };
   }, []);
 

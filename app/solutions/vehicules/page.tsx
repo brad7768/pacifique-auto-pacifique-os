@@ -46,7 +46,7 @@ export default function Vehicules() {
       <section className="section bg-white">
         <div className="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
           <div data-reveal className="overflow-hidden rounded-md">
-            <img src="/images/hohan-8x4-portrait.webp" alt="Camion benne SINOTRUK HOHAN 8×4 blanc" className="aspect-[4/5] w-full object-cover transition duration-700 hover:scale-[1.03]" loading="lazy" />
+            <div className="relative aspect-[4/5] overflow-hidden"><img data-parallax="0.08" src="/images/hohan-8x4-portrait.webp" alt="Camion benne SINOTRUK HOHAN 8×4 blanc" className="absolute -inset-y-[6%] inset-x-0 h-[112%] w-full object-cover" loading="lazy" /></div>
           </div>
           <div data-reveal style={d(120)}>
             <p className="eyebrow">Modèle phare</p>
@@ -77,7 +77,7 @@ export default function Vehicules() {
             {LINEUP.map((v, i) => (
               <div key={v.brand} data-reveal style={d((i % 3) * 90)} className="group flex flex-col bg-white p-8 md:p-10">
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-[28px] font-bold uppercase tracking-[0.03em] text-navy-900">{v.brand}</span>
+                  <span className="font-display text-[22px] font-semibold uppercase tracking-[0.08em] text-navy-900">{v.brand}</span>
                   {v.tag && <span className="rounded-sm bg-red/10 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-red">{v.tag}</span>}
                 </div>
                 <p className="mt-6 text-[16px] font-semibold text-ink">{v.model}</p>
@@ -116,7 +116,7 @@ export default function Vehicules() {
         <div className="wrap grid gap-10 py-16 md:grid-cols-[1fr_auto] md:items-center">
           <div data-reveal>
             <p className="eyebrow">Financement</p>
-            <h2 className="mt-4 font-display text-[34px] font-bold uppercase leading-tight md:text-[42px]">Financez votre camion sur 36 ou 48 mois avec Alios Finance</h2>
+            <h2 className="mt-4 font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] md:text-[42px]">Financez votre camion sur 36 ou 48 mois avec Alios Finance</h2>
           </div>
           <Link data-reveal href="/contact/?service=financement#devis" className="btn-primary">Étudier mon financement <ArrowRight className="h-4 w-4" /></Link>
         </div>

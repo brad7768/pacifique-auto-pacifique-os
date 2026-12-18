@@ -19,7 +19,7 @@ export function Stats() {
       <div className="wrap grid grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
           <div key={s.l} data-reveal style={d(i * 90)} className={cn('py-10 lg:py-12', i % 2 === 1 && 'pl-6 lg:pl-0', i > 0 && 'lg:border-l lg:border-line lg:pl-10', i >= 2 && 'border-t border-line lg:border-t-0')}>
-            <div className="font-display text-[44px] font-bold leading-none text-navy-900 md:text-[52px]">
+            <div className="font-display text-[44px] font-semibold leading-none tracking-[-0.04em] text-navy-900 md:text-[52px]">
               {s.raw ? s.v : <Counter value={s.v} suffix={s.s} />}
             </div>
             <div className="mt-2 text-[13px] font-medium uppercase tracking-[0.12em] text-ink-3">{s.l}</div>
@@ -80,7 +80,7 @@ export function Chain() {
               <li key={s} className="relative">
                 <span className="block h-[15px] w-[15px] rounded-full border-2 border-red bg-white" />
                 <span className="mt-6 block font-display text-[13px] font-semibold tracking-[0.14em] text-ink-3">0{i + 1}</span>
-                <span className="mt-1 block font-display text-[24px] font-bold uppercase text-navy-900">{s}</span>
+                <span className="mt-1 block font-display text-[22px] font-semibold tracking-[-0.02em] text-navy-900">{s}</span>
                 <span className="mt-1 block text-[14px] text-ink-2">{det[i]}</span>
               </li>
             ))}
@@ -192,7 +192,7 @@ export function Brands() {
       <div className="mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <div className="marquee flex w-max gap-14 pr-14">
           {row.map((b, i) => (
-            <span key={i} aria-hidden={i >= BRANDS.length} className="whitespace-nowrap font-display text-[30px] font-bold uppercase tracking-[0.04em] text-navy-900/35">{b.name}</span>
+            <span key={i} aria-hidden={i >= BRANDS.length} className="whitespace-nowrap font-display text-[24px] font-semibold uppercase tracking-[0.12em] text-navy-900/35">{b.name}</span>
           ))}
         </div>
       </div>
@@ -207,7 +207,7 @@ export function FinalCta({ title = 'Parlons de votre projet', text = 'Camion, fi
         <div data-reveal className="relative overflow-hidden rounded-md bg-red px-8 py-14 text-white md:px-16">
           <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
             <div>
-              <h2 className="h2">{title}</h2>
+              <h2 className="h2">{title.replace(/ ([?!:])/g, "\u00a0$1")}</h2>
               <p className="mt-4 max-w-xl text-[17px] text-white/85">{text}</p>
             </div>
             <div className="flex flex-wrap gap-3">

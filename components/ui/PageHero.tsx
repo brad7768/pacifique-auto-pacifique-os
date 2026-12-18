@@ -8,7 +8,7 @@ export function PageHero({ crumbs, eyebrow, title, lead, children, image }: {
     <section className="relative overflow-hidden bg-navy-950 text-white">
       {image && (
         <div className="absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[55%]">
-          <img src={image.src} alt={image.alt} className="anim-kenburns h-full w-full object-cover object-[60%_45%]" fetchPriority="high" />
+          <div data-parallax="0.1" className="absolute -inset-y-[12%] inset-x-0"><img src={image.src} alt={image.alt} className="anim-kenburns h-full w-full object-cover object-[60%_45%]" fetchPriority="high" /></div>
           <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/20" />
         </div>
       )}
@@ -24,7 +24,7 @@ export function PageHero({ crumbs, eyebrow, title, lead, children, image }: {
         </nav>
         <div className="mt-12 max-w-2xl">
           <p className="eyebrow anim-rise">{eyebrow}</p>
-          <h1 className="h1 anim-rise mt-5" style={{ ['--d' as string]: '100ms' }}>{title}</h1>
+          <h1 className="h1 anim-clip mt-5" style={{ ['--d' as string]: '100ms' }}>{title}</h1>
           {lead && <p className="anim-rise mt-6 text-[17px] leading-relaxed text-white/75 md:text-lg" style={{ ['--d' as string]: '200ms' }}>{lead}</p>}
           {children && <div className="anim-rise mt-10 flex flex-wrap gap-3" style={{ ['--d' as string]: '300ms' }}>{children}</div>}
         </div>

@@ -14,7 +14,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Barlow Condensed"', 'Arial Narrow', 'sans-serif'],
+        display: ['"Inter Tight Variable"', 'Inter', 'system-ui', 'sans-serif'],
       },
       maxWidth: { site: '1240px' },
       boxShadow: {

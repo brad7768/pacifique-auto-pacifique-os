@@ -20,7 +20,12 @@ export function Header() {
     return () => window.removeEventListener('scroll', on);
   }, []);
   useEffect(() => { setMobile(false); setOpen(null); }, [path]);
-  useEffect(() => { document.body.style.overflow = mobile ? 'hidden' : ''; }, [mobile]);
+  useEffect(() => {
+    document.body.style.overflow = mobile ? 'hidden' : '';
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobile(false); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [mobile]);
 
   const active = (href: string) => href !== '/' && path.startsWith(href);
 
@@ -69,31 +74,35 @@ export function Header() {
 
           <div className="flex items-center gap-3">
             <Link href="/contact/#devis" className="btn-primary hidden h-11 px-5 sm:inline-flex">Demander un devis</Link>
-            <button aria-label={mobile ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={mobile} onClick={() => setMobile((m) => !m)} className="grid h-11 w-11 place-items-center rounded text-ink xl:hidden">
+            <button aria-label={mobile ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={mobile} aria-controls="menu-mobile" onClick={() => setMobile((m) => !m)} className="grid h-11 w-11 place-items-center rounded text-ink xl:hidden">
               {mobile ? <X /> : <Menu />}
             </button>
           </div>
         </div>
 
-        <div className={cn('fixed inset-x-0 bottom-0 top-[113px] overflow-y-auto bg-white transition-all duration-300 xl:hidden', mobile ? 'visible opacity-100' : 'invisible opacity-0')}>
+      </header>
+        <div id="menu-mobile" className={cn('fixed inset-0 z-[60] overflow-y-auto bg-white transition-all duration-300 ease-out xl:hidden', mobile ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0')}>
+          <div className="wrap flex h-[76px] items-center justify-between border-b border-line">
+            <Link href="/" aria-label="Pacifique Auto, accueil" onClick={() => setMobile(false)}><Logo /></Link>
+            <button aria-label="Fermer le menu" onClick={() => setMobile(false)} className="grid h-11 w-11 place-items-center rounded text-ink"><X /></button>
+          </div>
           <nav className="wrap py-6" aria-label="Navigation mobile">
             {NAV.map((g) => (
               <div key={g.label} className="border-b border-line py-3">
-                <Link href={g.href} className="block py-1 font-display text-2xl font-bold uppercase text-ink">{g.label}</Link>
+                <Link href={g.href} onClick={() => setMobile(false)} className="block py-1 font-display text-[26px] font-semibold tracking-[-0.02em] text-ink">{g.label}</Link>
                 {g.items && (
                   <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
-                    {g.items.map((i) => <Link key={i.href} href={i.href} className="py-1.5 text-[15px] text-ink-2">{i.label}</Link>)}
+                    {g.items.map((i) => <Link key={i.href} href={i.href} onClick={() => setMobile(false)} className="py-1.5 text-[15px] text-ink-2">{i.label}</Link>)}
                   </div>
                 )}
               </div>
             ))}
             <div className="mt-6 grid gap-3">
-              <Link href="/contact/#devis" className="btn-primary">Demander un devis</Link>
+              <Link href="/contact/#devis" onClick={() => setMobile(false)} className="btn-primary">Demander un devis</Link>
               <a href={`tel:${SITE.phones[0].tel}`} className="btn-secondary"><Phone className="h-4 w-4" /> (+237) {SITE.phones[0].label}</a>
             </div>
           </nav>
         </div>
-      </header>
     </>
   );
 }

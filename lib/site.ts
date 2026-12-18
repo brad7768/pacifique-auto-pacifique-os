@@ -44,6 +44,3 @@ export const NAV: NavGroup[] = [
   { label: 'À propos', href: '/a-propos/' },
   { label: 'Contact', href: '/contact/' },
 ];
-
-/** Pages livrées dans cette version. Les autres liens mènent à une page « en préparation ». */
-export const LIVE = ['/', '/solutions/vehicules/', '/contact/'];

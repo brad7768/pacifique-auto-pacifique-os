@@ -48,7 +48,7 @@ export default function Contact() {
 
           <div id="devis" className="scroll-mt-28 rounded-md border border-line bg-white p-7 md:p-12" data-reveal style={{ ['--d' as string]: '120ms' }}>
             <p className="eyebrow">Demande de devis</p>
-            <h2 className="mt-4 font-display text-[34px] font-bold uppercase leading-tight text-navy-900">Décrivez votre besoin</h2>
+            <h2 className="mt-4 font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] text-navy-900">Décrivez votre besoin</h2>
             <p className="mt-3 text-[15px] text-ink-2">Les champs marqués * sont obligatoires.</p>
             <div className="mt-10"><QuoteForm /></div>
           </div>

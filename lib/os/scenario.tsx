@@ -22,7 +22,7 @@ export type Epod = { receiver: string; qty: number; comment: string; signature: 
 export type Toast = { id: number; tone: 'success' | 'error' | 'info'; title: string; body?: string; href?: string; cta?: string };
 
 type State = {
-  m: number; a: number; clock: number; log: AuditEvent[];
+  m: number; a: number; clock: number; ca: number; log: AuditEvent[];
   winner: string | null; tripStart: number | null; epod: Epod | null; degraded: boolean; seen: string[];
 };
 
@@ -36,7 +36,7 @@ const SEED: AuditEvent[] = [
   { id: 's3', at: DEMO_START - 70 * 60_000, who: 'system', action: 'Affectation bloquée : véhicule en alerte', ref: IDS.del, href: '/os/geoaggregates/dispatch/', module: 'Dispatch', detail: 'Camion #452 prévu sur la livraison #884' },
 ];
 
-const INITIAL: State = { m: 0, a: 0, clock: DEMO_START, log: SEED, winner: null, tripStart: null, epod: null, degraded: false, seen: [] };
+const INITIAL: State = { m: 0, a: 0, clock: DEMO_START, ca: DEMO_START, log: SEED, winner: null, tripStart: null, epod: null, degraded: false, seen: [] };
 
 type Step = { stage: number; who: PersonKey; action: string; ref: string; href: string; module: string; mins: number; detail?: string };
 
@@ -74,7 +74,9 @@ type Action =
 
 function apply(s: State, chain: 'm' | 'a', to: number): State {
   const steps = chain === 'm' ? M_STEPS : A_STEPS;
-  let { clock } = s;
+  // Chaque workflow a sa propre horloge : la réception d'une commande (+26 h) ne décale pas la livraison du jour.
+  const key = chain === 'm' ? 'clock' : 'ca';
+  let clock = s[key];
   const log = [...s.log];
   for (let st = s[chain] + 1; st <= to; st++) {
     const d = steps[st];
@@ -82,7 +84,8 @@ function apply(s: State, chain: 'm' | 'a', to: number): State {
     clock += d.mins * 60_000;
     log.unshift({ id: `${chain}${st}`, at: clock, who: d.who, action: d.action, ref: d.ref, href: d.href, module: d.module, detail: d.detail });
   }
-  return { ...s, [chain]: Math.max(s[chain], to), clock, log };
+  log.sort((x, y) => y.at - x.at);
+  return { ...s, [chain]: Math.max(s[chain], to), [key]: clock, log };
 }
 
 function reducer(s: State, a: Action): State {

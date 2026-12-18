@@ -8,6 +8,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer, WhatsAppButton } from '@/components/layout/Footer';
 import { MotionRoot } from '@/components/ui/Motion';
 import { SITE } from '@/lib/site';
+import { PublicChrome } from '@/components/layout/PublicChrome';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -41,11 +42,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-white focus:px-4 focus:py-2">Aller au contenu</a>
-        <Header />
+        <PublicChrome><Header /></PublicChrome>
         <main id="contenu">{children}</main>
-        <Footer />
-        <WhatsAppButton />
-        <MotionRoot />
+        <PublicChrome>
+          <Footer />
+          <WhatsAppButton />
+          <MotionRoot />
+        </PublicChrome>
       </body>
     </html>
   );

@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <Logo light />
           <p className="mt-6 max-w-xs text-[14px] leading-relaxed">
-            Négoce international, camions, pièces d&apos;origine, maintenance et agrégats RAZEL. Votre partenaire depuis 2003, à Douala.
+            Agrégats RAZEL livrés sur chantier, camions, pièces d&apos;origine, maintenance et négoce international. Votre partenaire depuis 2003, à Douala.
           </p>
         </div>
         <div>

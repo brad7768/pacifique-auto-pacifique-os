@@ -34,7 +34,7 @@ export function Hero() {
 
         <div className="mt-10 grid gap-8 border-t border-white/15 pt-8 md:grid-cols-[1.2fr_1fr] md:items-end lg:grid-cols-[1fr_auto_auto]">
           <p className="anim-rise max-w-md text-[16px] leading-relaxed text-white/75 md:text-[17px]" style={{ ['--d' as string]: '420ms' }}>
-            Camions, pièces d&apos;origine, maintenance, agrégats RAZEL, financement et négoce : nous équipons ceux qui construisent le pays.
+            Gravier et sable RAZEL livrés sur vos chantiers, camions neufs, pièces d&apos;origine, maintenance et financement : un seul partenaire à Douala.
           </p>
           <dl className="anim-rise hidden grid-cols-4 gap-10 lg:grid" style={{ ['--d' as string]: '520ms' }}>
             {facts.map((f) => (

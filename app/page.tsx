@@ -5,9 +5,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Aggregates />
       <Solutions />
       <Chain />
-      <Aggregates />
       <Reasons />
       <Network />
       <Brands />

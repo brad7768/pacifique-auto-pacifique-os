@@ -15,10 +15,10 @@ export default function Pieces() {
   return (
     <>
       <PageHero
-        crumbs={[['Solutions', '/solutions/'], ['Pièces & services']]}
-        eyebrow="Pièces d'origine"
+        crumbs={[['Solutions', '/solutions/'], ['Pièces de rechange']]}
+        eyebrow="Pièces de rechange"
         title={<>La bonne pièce,<br />d&apos;origine, à Douala</>}
-        lead="Notre magasin de Ngodi Akwa propose exclusivement des pièces certifiées d'origine pour vos camions et semi-remorques. Fiabilité maximale, stock renouvelé en permanence."
+        lead="Notre magasin de Ngodi Akwa propose des pièces de rechange certifiées d'origine pour camions, semi-remorques et voitures. Fiabilité maximale, stock renouvelé en permanence."
       >
         <Link href="/contact/?service=pieces#devis" className="btn-primary">Trouver une pièce <ArrowRight className="h-4 w-4" /></Link>
         <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">Envoyer une référence sur WhatsApp</a>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const GRAINS = [
   { g: '5/16', u: 'Gravier' }, { g: '16/25', u: 'Gravier' }, { g: '0/31', u: 'Grave' },
-  { g: '10/15', u: 'Gravier' }, { g: '10/14', u: 'Gravier' }, { g: 'Sable', u: 'De carrière' },
+  { g: '10/15', u: 'Gravier' }, { g: '10/14', u: 'Gravier' }, { g: 'Gravats', u: 'Remblai' }, { g: 'Sable', u: 'De carrière' },
 ];
 
 export default function Agregats() {
@@ -22,7 +22,7 @@ export default function Agregats() {
         crumbs={[['Solutions', '/solutions/'], ['Agrégats RAZEL']]}
         eyebrow="Agrégats RAZEL"
         title={<>1 tonne achetée.<br /><span className="text-red">1 tonne livrée.</span></>}
-        lead="Gravier, sable de carrière et agrégats produits exclusivement par RAZEL. Enlèvement direct à la carrière ou livraison sur votre chantier par nos camions, sans tricherie sur le tonnage."
+        lead="Nous achetons, revendons et livrons gravier, gravats et sable de carrière, dont les agrégats produits par RAZEL. Enlèvement direct à la carrière ou livraison sur votre chantier par nos camions, sans tricherie sur le tonnage."
       >
         <Link href="/contact/?service=agregats#devis" className="btn-primary">Commander des agrégats <ArrowRight className="h-4 w-4" /></Link>
         <Link href="#granulometries" className="btn-ghost-light">Voir les granulométries</Link>
@@ -31,7 +31,7 @@ export default function Agregats() {
       <section id="granulometries" className="section scroll-mt-24 bg-white">
         <div className="wrap">
           <SectionHead eyebrow="Granulométries disponibles" title="Le bon calibre pour chaque ouvrage" lead="Indiquez-nous l'usage prévu (béton, fondation, voirie, remblai) : nous vous conseillons le calibre adapté." />
-          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4 lg:grid-cols-7">
             {GRAINS.map((x, i) => (
               <div key={x.g} data-reveal style={d(i * 70)} className="bg-white px-6 py-10 text-center">
                 <p className="font-display text-[44px] font-semibold leading-none tracking-[-0.04em] text-navy-900">{x.g}</p>

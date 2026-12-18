@@ -36,7 +36,7 @@ export function Solutions() {
       <div className="wrap grid gap-14 lg:grid-cols-[0.75fr_1.25fr]">
         <div data-reveal className="lg:sticky lg:top-36 lg:self-start">
           <p className="eyebrow">Nos solutions</p>
-          <h2 className="h2 mt-5 text-navy-900">Six métiers.<br />Un seul partenaire.</h2>
+          <h2 className="h2 mt-5 text-navy-900">Nos métiers,<br />réunis à Douala.</h2>
           <p className="lead mt-6 max-w-sm">Tout ce dont vos chantiers, vos flottes et vos approvisionnements ont besoin, réuni à Douala.</p>
           <Link href="/solutions/" className="link-arrow mt-10">Toutes nos solutions <ArrowRight className="h-4 w-4" /></Link>
         </div>
@@ -95,12 +95,12 @@ export function Chain() {
 }
 
 export function Aggregates() {
-  const grains = ['5/16', '16/25', '0/31', '10/15', '10/14', 'Sable'];
+  const grains = ['5/16', '16/25', '0/31', '10/15', '10/14', 'Gravats', 'Sable'];
   return (
     <section className="bg-white py-24 md:py-36">
       <div className="wrap">
         <div data-reveal className="flex items-center justify-between gap-6">
-          <p className="eyebrow">Agrégats RAZEL · notre engagement</p>
+          <p className="eyebrow">Gravier, gravats, sable · notre engagement</p>
           <Link href="/solutions/agregats/" className="link-arrow hidden sm:inline-flex">En savoir plus <ArrowRight className="h-4 w-4" /></Link>
         </div>
         <div data-reveal className="mt-10">
@@ -110,11 +110,11 @@ export function Aggregates() {
         </div>
         <div className="mt-16 grid gap-12 border-t border-navy-900 pt-10 lg:grid-cols-[1fr_1.2fr]">
           <p data-reveal className="max-w-md text-[17px] leading-relaxed text-ink-2">
-            Gravier et sable de carrière produits exclusivement par RAZEL. Enlèvement direct à la carrière ou livraison par nos camions, sans tricherie sur le tonnage. Dépôt de Yassa, Douala, dès avril 2026.
+            Nous achetons, revendons et livrons gravier, gravats et sable de carrière, dont les agrégats produits par RAZEL. Enlèvement direct à la carrière ou livraison par nos camions, sans tricherie sur le tonnage. Dépôt de Yassa, Douala, dès avril 2026.
           </p>
           <div data-reveal style={d(120)}>
-            <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-6">
-              {grains.map((g) => <span key={g} className="bg-white py-6 text-center font-display text-[24px] font-semibold tracking-[-0.02em] text-navy-900">{g}</span>)}
+            <div className="flex flex-wrap gap-2">
+              {grains.map((g) => <span key={g} className="rounded-md border border-line px-5 py-3 font-display text-[22px] font-semibold tracking-[-0.02em] text-navy-900">{g}</span>)}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact/?service=agregats#devis" className="btn-primary">Commander des agrégats <ArrowRight className="h-4 w-4" /></Link>

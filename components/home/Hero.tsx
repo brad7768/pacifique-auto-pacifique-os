@@ -27,14 +27,14 @@ export function Hero() {
 
       <div className="hero-copy wrap relative flex h-full flex-col justify-end pb-10 pt-[140px] md:pb-12">
         <p className="eyebrow anim-rise">Douala · Cameroun · depuis 2003</p>
-        <h1 className="mt-6 font-display text-[clamp(60px,10.5vw,168px)] font-semibold leading-[0.9] tracking-[-0.045em]">
-          <span className="block overflow-hidden pb-[0.04em]"><span className="anim-mask block" style={{ ['--d' as string]: '120ms' }}>Le Cameroun</span></span>
-          <span className="block overflow-hidden pb-[0.06em]"><span className="anim-mask block" style={{ ['--d' as string]: '240ms' }}>avance<span className="text-red">.</span></span></span>
+        <h1 className="mt-6 font-display text-[clamp(46px,7.4vw,122px)] font-semibold leading-[0.9] tracking-[-0.045em]">
+          <span className="block overflow-hidden pb-[0.04em]"><span className="anim-mask block" style={{ ['--d' as string]: '120ms' }}>Du camion au chantier,</span></span>
+          <span className="block overflow-hidden pb-[0.06em]"><span className="anim-mask block" style={{ ['--d' as string]: '240ms' }}>un seul partenaire<span className="text-red">.</span></span></span>
         </h1>
 
         <div className="mt-10 grid gap-8 border-t border-white/15 pt-8 md:grid-cols-[1.2fr_1fr] md:items-end lg:grid-cols-[1fr_auto_auto]">
           <p className="anim-rise max-w-md text-[16px] leading-relaxed text-white/75 md:text-[17px]" style={{ ['--d' as string]: '420ms' }}>
-            Gravier et sable RAZEL livrés sur vos chantiers, camions neufs, pièces d&apos;origine, maintenance et financement : un seul partenaire à Douala.
+            Gravier, gravats et sable livrés sur vos chantiers. Pièces de rechange pour camions et voitures. Camions neufs, maintenance et financement.
           </p>
           <dl className="anim-rise hidden grid-cols-4 gap-10 lg:grid" style={{ ['--d' as string]: '520ms' }}>
             {facts.map((f) => (

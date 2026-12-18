@@ -50,7 +50,7 @@ export default function AlertCenter() {
                       <p className="flex flex-wrap items-center gap-2"><span className="text-[13.5px] font-semibold">{a.title}</span><Badge tone={STATUS_TONE[a.sev]} dot={false}>{SEV_LABEL[a.sev]}</Badge></p>
                       <p className="mt-0.5 truncate text-[12px] text-[#5E6B86]">{a.module} · {a.sub}</p>
                     </div>
-                    <div className="hidden shrink-0 text-right sm:block"><p className="text-[12px] font-semibold">{a.status}</p><p className="text-[11.5px] text-[#8A96AE]">{ago(os.clock - a.minsAgo * 60000, os.clock)}</p></div>
+                    <div className="hidden shrink-0 text-right sm:block"><p className="text-[12px] font-semibold">{a.status}</p><p className="text-[11.5px] text-[#8A96AE]">{ago(Math.max(os.clock, os.ca) - a.minsAgo * 60000, Math.max(os.clock, os.ca))}</p></div>
                     <ChevronRight className="h-4 w-4 shrink-0 text-[#B8C3D6]" />
                   </button>
                 </li>

@@ -4,6 +4,7 @@ import { SERVICES, BRANDS, REASONS } from '@/lib/content';
 import { Counter } from '@/components/ui/Motion';
 import { NetworkMap } from '@/components/ui/NetworkMap';
 import { cn } from '@/lib/cn';
+import { Questionnaire } from '@/components/ui/Questionnaire';
 
 const d = (ms: number) => ({ ['--d' as string]: `${ms}ms` });
 
@@ -192,19 +193,21 @@ export function Brands() {
   );
 }
 
-export function FinalCta({ title = 'Parlons de votre projet.', text = 'Camion, financement, pièces, gravier ou maintenance : notre équipe vous répond sous 24 h ouvrées.' }: { title?: string; text?: string }) {
+export function FinalCta({ title = 'Parlons de votre projet.', text = 'Répondez à quelques questions : nous comprenons votre besoin et vous répondons sous 24 h ouvrées.' }: { title?: string; text?: string }) {
   return (
     <section className="relative overflow-hidden bg-red text-white">
-      <div className="wrap py-24 md:py-32">
-        <div data-reveal>
-          <h2 className="max-w-5xl font-display text-[clamp(44px,7.5vw,120px)] font-semibold leading-[0.92] tracking-[-0.045em]">{title.replace(/ ([?!:])/g, '\u00a0$1')}</h2>
-        </div>
-        <div data-reveal style={d(120)} className="mt-12 grid gap-8 border-t border-white/25 pt-8 md:grid-cols-[1fr_auto] md:items-center">
-          <p className="max-w-xl text-[17px] leading-relaxed text-white/85">{text}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/contact/#devis" className="btn bg-white text-red hover:bg-navy-950 hover:text-white">Demander un devis <ArrowRight className="h-4 w-4" /></Link>
-            <a href="tel:+237696651116" className="btn-ghost-light">(+237) 696 651 116</a>
+      <div className="wrap grid gap-12 py-24 md:py-32 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <div data-reveal className="lg:sticky lg:top-32">
+          <h2 className="font-display text-[clamp(44px,6vw,96px)] font-semibold leading-[0.92] tracking-[-0.045em]">{title.replace(/ ([?!:])/g, '\u00a0$1')}</h2>
+          <p className="mt-8 max-w-md text-[17px] leading-relaxed text-white/85">{text}</p>
+          <div className="mt-10 border-t border-white/25 pt-8">
+            <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-white/60">Ou directement</p>
+            <a href="tel:+237696651116" className="mt-3 block font-display text-[30px] font-semibold tracking-[-0.02em] hover:underline">(+237) 696 651 116</a>
+            <a href="https://wa.me/237696651116" target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[15px] text-white/80 underline-offset-4 hover:underline">Écrire sur WhatsApp</a>
           </div>
+        </div>
+        <div data-reveal style={d(120)}>
+          <Questionnaire />
         </div>
       </div>
     </section>

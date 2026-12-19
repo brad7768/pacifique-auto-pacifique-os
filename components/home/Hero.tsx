@@ -45,7 +45,7 @@ export function Hero() {
             ))}
           </dl>
           <div className="anim-rise flex flex-wrap gap-3 md:justify-end" style={{ ['--d' as string]: '600ms' }}>
-            <Link href="/contact/#devis" className="btn-primary">Demander un devis <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="#questionnaire" className="btn-primary">Décrire mon besoin <ArrowRight className="h-4 w-4" /></Link>
             <Link href="#solutions" aria-label="Découvrir nos solutions" className="btn-ghost-light w-12 px-0"><ArrowDown className="h-4 w-4" /></Link>
           </div>
         </div>

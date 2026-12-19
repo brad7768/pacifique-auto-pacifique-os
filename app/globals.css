@@ -78,3 +78,15 @@ html.js [data-reveal].in .grow-x { transform: scaleX(1); }
 [data-scrollfx] .hero-photo { transform: scale(calc(1 + var(--p) * 0.12)); transform-origin: 60% 40%; }
 [data-scrollfx] .hero-copy { transform: translateY(calc(var(--p) * -80px)); opacity: calc(1 - var(--p) * 1.4); }
 @media (prefers-reduced-motion: reduce) { [data-scrollfx] { --p: 0 !important; } }
+
+/* Roues de la file des pièces */
+@keyframes wheel { to { transform: rotate(360deg); } }
+.spin-wheel { animation: wheel 9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin-wheel { animation: none; } }
+
+/* Camion au trait : chaque vue se dessine */
+.truck-draw .draw-path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; vector-effect: non-scaling-stroke; stroke-dashoffset: 1; animation: draw 2.2s cubic-bezier(.65,0,.35,1) forwards; }
+.truck-draw .draw-path.faint { stroke-width: 1.2; opacity: .45; animation-delay: .5s; }
+.truck-draw .draw-path.accent { stroke: #D91A2A; animation-delay: .9s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .truck-draw .draw-path { animation: none; stroke-dashoffset: 0; } }

@@ -1,4 +1,7 @@
 import { Hero } from '@/components/home/Hero';
+import { Materials } from '@/components/home/Materials';
+import { PartsLine } from '@/components/home/PartsLine';
+import { TruckViews } from '@/components/home/TruckViews';
 import { Solutions, Chain, Aggregates, Network, Reasons, Brands, FinalCta } from '@/components/home/Sections';
 
 export default function Home() {
@@ -6,6 +9,9 @@ export default function Home() {
     <>
       <Hero />
       <Aggregates />
+      <Materials />
+      <PartsLine />
+      <TruckViews />
       <Solutions />
       <Chain />
       <Reasons />

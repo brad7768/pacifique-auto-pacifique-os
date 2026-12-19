@@ -6,10 +6,11 @@ import { cn } from '@/lib/cn';
 
 /** Nos camions sous plusieurs angles, révélés au défilement (photos transmises par Pacifique Auto). */
 const VIEWS = [
-  { img: 'howo-blanc-34', name: 'Trois quarts', t: 'SINOTRUK HOWO, benne 6×4', d: 'Le camion benne que nous proposons en priorité pour les chantiers et le transport de matériaux.' },
-  { img: 'howo-blanc-face', name: 'Face', t: 'Une calandre qui s’impose', d: 'Optiques, pare-chocs et calandre : des pièces d’origine disponibles chez nous à Douala.' },
-  { img: 'howo-vert-8x4', name: '8×4', t: 'Aussi en 8×4', d: 'Quatre essieux pour les charges les plus lourdes, en benne comme en plateau à ridelles.' },
-  { img: 'howo-gris-benne-arriere-34', name: 'Arrière', t: 'La benne, côté chantier', d: 'Bennes, plateaux et tracteurs : demandez-nous la configuration adaptée à votre activité.' },
+  { img: 'studio/howo-blanc-34', name: 'Benne', t: 'SINOTRUK HOWO, benne 6×4', d: 'Le camion benne que nous proposons en priorité pour les chantiers et le transport de matériaux.' },
+  { img: 'studio/howo-jaune-face', name: 'Face', t: 'Une calandre qui s’impose', d: 'Optiques, pare-chocs et calandre : des pièces d’origine disponibles chez nous à Douala.' },
+  { img: 'studio/shacman-orange-34', name: '8×4', t: 'Aussi en 8×4', d: 'SHACMAN F3000 et HOWO à quatre essieux pour les charges les plus lourdes.' },
+  { img: 'studio/faw-jh6-profil', name: 'Tracteur', t: 'Tracteurs routiers 6×4', d: 'SITRAK, HOHAN N7, HOWO et FAW JH6 : des têtes de tracteur pour vos semi-remorques.' },
+  { img: 'studio/liugong-856h-profil', name: 'Engins', t: 'Et les engins du chantier', d: 'Chargeuses LiuGong, SDLG et SHANTUI pour charger vos agrégats.' },
 ];
 
 export function TruckViews() {

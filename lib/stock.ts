@@ -1,3 +1,5 @@
+import { STUDIO } from './stock-studio';
+
 /**
  * Véhicules en photo (photos transmises par Pacifique Auto).
  * Années, kilométrage, état et prix : à confirmer avant de les afficher.
@@ -8,7 +10,8 @@ export type StockItem = {
   photos: { src: string; alt: string; video?: string }[]; note?: string;
 };
 
-const p = (name: string, alt: string) => ({ src: `/images/stock/${name}`, alt });
+/** Photo du véhicule : version studio (fond du site) si elle existe, sinon la photo d’origine. */
+const p = (name: string, alt: string) => ({ src: STUDIO.has(name) ? `/images/stock/studio/${name}` : `/images/stock/${name}`, alt });
 
 const ITEMS: StockItem[] = [
   {
@@ -92,11 +95,38 @@ const ITEMS: StockItem[] = [
       p('howo-gris-benne-arriere-34', 'SINOTRUK HOWO benne grise, vue de trois quarts arrière'),
       p('howo-gris-benne-34', 'SINOTRUK HOWO benne grise, vue de trois quarts'),
       p('howo-gris-benne-34b', 'SINOTRUK HOWO benne grise, autre vue de trois quarts'),
+      p('howo-gris-parc', 'Quatre SINOTRUK HOWO bennes grises alignées sur un parc'),
     ],
   },
   {
     id: 'howo-plateau-gris', brand: 'SINOTRUK', model: 'HOWO', body: 'Plateau ridelles', config: '8×4', color: 'Gris',
     photos: [p('howo-gris-plateau-8x4', 'SINOTRUK HOWO 8×4 plateau à ridelles gris')],
+  },
+  {
+    id: 'howo-tracteur', brand: 'SINOTRUK', model: 'HOWO', body: 'Tracteur', config: '6×4', color: 'Blanc',
+    photos: [
+      p('howo-tracteur-34', 'Tracteur routier SINOTRUK HOWO 6×4 blanc, vue de trois quarts avant'),
+      p('howo-tracteur-arriere-34', 'Tracteur SINOTRUK HOWO 6×4, châssis et sellette, vue arrière'),
+    ],
+  },
+  {
+    id: 'hohan-n7', brand: 'SINOTRUK', model: 'HOHAN N7', body: 'Tracteur', config: '6×4', color: 'Blanc',
+    photos: [
+      p('hohan-n7-tracteur', 'Tracteurs routiers SINOTRUK HOHAN N7 6×4 blancs'),
+      { src: '/videos/hohan-n7-tracteur', alt: 'Vidéo : tracteur SINOTRUK HOHAN N7 sur route', video: '/videos/hohan-n7-tracteur.mp4' },
+    ],
+  },
+  {
+    id: 'faw-jh6', brand: 'FAW', model: 'JH6 420', body: 'Tracteur', config: '6×4', color: 'Blanc',
+    photos: [
+      p('faw-jh6-profil', 'Tracteur routier FAW JH6 420 ch 6×4 blanc, vue de profil'),
+      p('faw-jh6-face', 'Tracteur FAW JH6, vue de face'),
+      p('faw-jh6-detail-roue', 'FAW JH6 : roue et pneumatique avant'),
+      p('faw-jh6-detail-suspension', 'FAW JH6 : suspension arrière à lames et pneus moteurs'),
+      p('faw-jh6-detail-reservoirs', 'FAW JH6 : réservoirs et équipements du châssis'),
+      p('faw-jh6-detail-chassis', 'FAW JH6 : châssis et équipements derrière la cabine'),
+      { src: '/videos/faw-jh6-details', alt: 'Vidéo : le long du tracteur FAW JH6, roues, réservoir et châssis', video: '/videos/faw-jh6-details.mp4' },
+    ],
   },
   {
     id: 'sitrak-tracteur', brand: 'SINOTRUK', model: 'SITRAK C7H', body: 'Tracteur', config: '6×4', color: 'Blanc',

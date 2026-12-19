@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, MapPin, Clock, Truck, CalendarCheck } from 'lucide-react';
 import { SERVICES, BRANDS, REASONS } from '@/lib/content';
-import { LoadingAnimation } from '@/components/home/LoadingAnimation';
+import { LoadingVideo } from '@/components/home/LoadingVideo';
 import { Counter } from '@/components/ui/Motion';
 import { NetworkMap } from '@/components/ui/NetworkMap';
 import { cn } from '@/lib/cn';
@@ -110,7 +110,7 @@ export function Aggregates() {
             1 tonne achetée<span className="text-red">.</span><br /><span className="text-red">1 tonne livrée.</span>
           </h2>
         </div>
-        <div data-reveal className="mt-14"><LoadingAnimation /></div>
+        <div data-reveal className="mt-14"><LoadingVideo /></div>
         <div className="mt-16 grid gap-12 border-t border-navy-900 pt-10 lg:grid-cols-[1fr_1.2fr]">
           <p data-reveal className="max-w-md text-[17px] leading-relaxed text-ink-2">
             Nous achetons, revendons et livrons gravier, gravats et sable de carrière, dont les agrégats produits par RAZEL. Enlèvement direct à la carrière ou livraison par nos camions, sans tricherie sur le tonnage. Dépôt de Yassa, Douala, dès avril 2026.

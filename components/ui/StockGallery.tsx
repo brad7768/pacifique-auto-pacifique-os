@@ -13,7 +13,7 @@ function Card({ it }: { it: StockItem }) {
   const ph = it.photos[k];
   const name = [it.brand, it.model, it.body.toLowerCase(), it.config].join(' ');
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-line bg-white">
+    <article className={cn('group flex flex-col overflow-hidden rounded-lg border bg-white', it.offer ? 'border-red/60 ring-1 ring-red/20' : 'border-line')}>
       <div className="relative aspect-[4/3] overflow-hidden bg-navy-950">
         {ph.video ? (
           <video key={ph.video} className="h-full w-full object-cover" src={ph.video} poster={`${ph.src}.webp`} muted loop playsInline controls preload="none" aria-label={ph.alt} />
@@ -24,6 +24,7 @@ function Card({ it }: { it: StockItem }) {
           </picture>
         )}
         <span className="absolute left-4 top-4 rounded-sm bg-white/95 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-900">{it.body}</span>
+        {it.offer && <span className="absolute bottom-4 left-4 rounded-sm bg-red px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white shadow-lg">{it.offer}</span>}
         {it.photos.some((x) => x.video) && <span className="pointer-events-none absolute right-4 top-4 flex items-center gap-1.5 rounded-sm bg-red px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white"><Play className="h-3 w-3" /> Vidéo</span>}
       </div>
       {it.photos.length > 1 && (
@@ -42,6 +43,12 @@ function Card({ it }: { it: StockItem }) {
         <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-ink-3">{it.brand}</p>
         <h3 className="mt-1 font-display text-[26px] font-semibold tracking-[-0.025em] text-navy-900">{it.config.includes('×') ? `${it.model} ${it.config}` : it.model}</h3>
         <p className="mt-1 text-[14px] text-ink-2">{it.config.includes('×') ? it.body : `${it.body}, ${it.config}`} · {it.color}</p>
+        {it.condition && <p className="mt-3 text-[14px] font-medium text-navy-900">{it.condition}</p>}
+        {it.tags && it.tags.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {it.tags.map((t) => <span key={t} className="rounded-full border border-navy-900/20 bg-navy-900/[0.04] px-3 py-1 text-[12px] font-medium text-navy-900">{t}</span>)}
+          </div>
+        )}
         <div className="mt-auto flex items-center justify-between gap-4 pt-6">
           <span className="text-[13px] text-ink-3">Prix sur demande</span>
           <Link href={`/contact/?service=camion&modele=${encodeURIComponent(name)}#devis`} className="link-arrow text-[14px]">Demander un devis <ArrowRight className="h-4 w-4" /></Link>

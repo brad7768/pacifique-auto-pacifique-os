@@ -90,3 +90,49 @@ html.js [data-reveal].in .grow-x { transform: scaleX(1); }
 .truck-draw .draw-path.accent { stroke: #D91A2A; animation-delay: .9s; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .truck-draw .draw-path { animation: none; stroke-dashoffset: 0; } }
+
+/* ---------- Chargement de gravier (LoadingAnimation) : boucle de 5 s ---------- */
+.loadfx { --lf: 5s; }
+.loadfx .lf-move, .loadfx .lf-flip, .loadfx .lf-arm, .loadfx .lf-bucket, .loadfx .lf-heap, .loadfx .lf-load, .loadfx .lf-fall { transform-box: view-box; }
+.loadfx .lf-move { transform: translate(290px, 0); }
+.loadfx .lf-arm { transform-origin: 112px 200px; }
+.loadfx .lf-bucket { transform-origin: 36px 236px; }
+.loadfx .lf-heap { transform-origin: 586px 170px; }
+.loadfx .lf-load { opacity: 0; }
+.loadfx .lf-fall { opacity: 0; }
+.loadfx .lf-bar { transform: scaleX(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .loadfx .lf-move { animation: lf-move var(--lf) ease-in-out infinite; }
+  .loadfx .lf-flip { animation: lf-flip var(--lf) ease-in-out infinite; }
+  .loadfx .lf-arm { animation: lf-arm var(--lf) ease-in-out infinite; }
+  .loadfx .lf-bucket { animation: lf-bucket var(--lf) ease-in-out infinite; }
+  .loadfx .lf-load { animation: lf-load var(--lf) linear infinite; }
+  .loadfx .lf-heap { animation: lf-heap var(--lf) ease-out infinite; }
+  .loadfx .lf-fall { animation: lf-fall var(--lf) ease-in infinite; }
+  .loadfx .lf-step { animation: lf-step var(--lf) linear infinite; animation-delay: calc(var(--k) * 1s - var(--lf)); }
+  .loadfx .lf-bar { animation: lf-bar var(--lf) linear infinite; animation-delay: calc(var(--k) * 1s - var(--lf)); }
+}
+@keyframes lf-move {
+  0% { transform: translate(290px, 0); } 16% { transform: translate(215px, 0); } 28% { transform: translate(215px, 0); }
+  38% { transform: translate(250px, 0); } 52% { transform: translate(285px, 0); } 62% { transform: translate(320px, 0); }
+  80% { transform: translate(320px, 0); } 88% { transform: translate(305px, 0); } 100% { transform: translate(290px, 0); }
+}
+@keyframes lf-flip {
+  0%, 42% { transform: translate(0, 0) scale(1, 1); } 54%, 86% { transform: translate(220px, 0) scale(-1, 1); } 98%, 100% { transform: translate(0, 0) scale(1, 1); }
+}
+@keyframes lf-arm {
+  0%, 26% { transform: rotate(0deg); } 38% { transform: rotate(30deg); } 62%, 80% { transform: rotate(65deg); } 92%, 100% { transform: rotate(0deg); }
+}
+@keyframes lf-bucket {
+  0%, 16% { transform: rotate(0deg); } 28%, 62% { transform: rotate(32deg); } 72% { transform: rotate(-70deg); } 82%, 100% { transform: rotate(0deg); }
+}
+@keyframes lf-load { 0%, 22% { opacity: 0; } 27%, 68% { opacity: 1; } 72%, 100% { opacity: 0; } }
+@keyframes lf-fall {
+  0%, 67% { opacity: 0; transform: translate(0, -10px); } 70% { opacity: 1; transform: translate(0, 0); }
+  80% { opacity: 1; transform: translate(0, 46px); } 83%, 100% { opacity: 0; transform: translate(0, 52px); }
+}
+@keyframes lf-heap {
+  0%, 70% { transform: scale(1, 0); opacity: 1; } 84%, 96% { transform: scale(1, 1); opacity: 1; } 100% { transform: scale(1, 1); opacity: 0; }
+}
+@keyframes lf-step { 0%, 19.9% { color: #fff; } 20%, 100% { color: rgb(255 255 255 / 0.4); } }
+@keyframes lf-bar { 0% { transform: scaleX(0); } 19.9% { transform: scaleX(1); } 20%, 100% { transform: scaleX(0); } }

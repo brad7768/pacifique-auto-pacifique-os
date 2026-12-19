@@ -8,6 +8,12 @@ export type StockItem = {
   id: string; brand: string; model: string; body: 'Benne' | 'Plateau ridelles' | 'Camion léger' | 'Tracteur' | 'Engin de chantier'; config: string; color: string;
   /** Une entrée avec `video` affiche le clip (src = affiche sans extension). */
   photos: { src: string; alt: string; video?: string }[]; note?: string;
+  /** Mise en avant commerciale, ex. « Offre du moment ». Jamais de prix barré ni de compte à rebours inventés. */
+  offer?: string;
+  /** Étiquettes courtes, ex. « Prêt à expédier ». */
+  tags?: string[];
+  /** État exact du véhicule, affiché tel quel. */
+  condition?: string;
 };
 
 /** Photo du véhicule : version studio (fond du site) si elle existe, sinon la photo d’origine. */
@@ -100,6 +106,7 @@ const ITEMS: StockItem[] = [
   },
   {
     id: 'howo-plateau-gris', brand: 'SINOTRUK', model: 'HOWO', body: 'Plateau ridelles', config: '8×4', color: 'Gris',
+    offer: 'Offre du moment', tags: ['Prêt à expédier'], condition: 'Équipement neuf, châssis d’occasion',
     photos: [p('howo-gris-plateau-8x4', 'SINOTRUK HOWO 8×4 plateau à ridelles gris')],
   },
   {
@@ -164,6 +171,7 @@ const ITEMS: StockItem[] = [
 ];
 
 const BODY_ORDER = ['Benne', 'Plateau ridelles', 'Camion léger', 'Tracteur', 'Engin de chantier'];
-/** Regroupé par carrosserie, puis marque et modèle. */
+/** Offres en premier, puis regroupé par carrosserie, marque et modèle. */
 export const STOCK = [...ITEMS].sort((a, b) =>
+  Number(!!b.offer) - Number(!!a.offer) ||
   BODY_ORDER.indexOf(a.body) - BODY_ORDER.indexOf(b.body) || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model));

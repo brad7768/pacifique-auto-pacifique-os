@@ -75,6 +75,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <Link href="/os/login/" className={cn('hidden whitespace-nowrap text-[14px] font-medium transition-colors lg:inline', over ? 'text-white/90 hover:text-white' : 'text-ink hover:text-red')}>Espace client</Link>
             <Link href="/contact/#devis" className="btn-primary hidden h-11 px-5 sm:inline-flex">Demander un devis</Link>
             <button aria-label={mobile ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={mobile} aria-controls="menu-mobile" onClick={() => setMobile((m) => !m)} className={cn('grid h-11 w-11 place-items-center rounded xl:hidden', over ? 'text-white' : 'text-ink')}>
               {mobile ? <X /> : <Menu />}
@@ -101,6 +102,7 @@ export function Header() {
             ))}
             <div className="mt-6 grid gap-3">
               <Link href="/contact/#devis" onClick={() => setMobile(false)} className="btn-primary">Demander un devis</Link>
+              <Link href="/os/login/" onClick={() => setMobile(false)} className="btn-secondary">Espace client · PacifiqueOS</Link>
               <a href={`tel:${SITE.phones[0].tel}`} className="btn-secondary"><Phone className="h-4 w-4" /> (+237) {SITE.phones[0].label}</a>
             </div>
           </nav>

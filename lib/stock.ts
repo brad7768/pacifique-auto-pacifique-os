@@ -3,7 +3,7 @@
  * Années, kilométrage, état et prix : à confirmer avant de les afficher.
  */
 export type StockItem = {
-  id: string; brand: string; model: string; body: 'Benne' | 'Plateau ridelles' | 'Tracteur'; config: string; color: string;
+  id: string; brand: string; model: string; body: 'Benne' | 'Plateau ridelles' | 'Camion léger' | 'Tracteur' | 'Engin de chantier'; config: string; color: string;
   /** Une entrée avec `video` affiche le clip (src = affiche sans extension). */
   photos: { src: string; alt: string; video?: string }[]; note?: string;
 };
@@ -11,6 +11,50 @@ export type StockItem = {
 const p = (name: string, alt: string) => ({ src: `/images/stock/${name}`, alt });
 
 const ITEMS: StockItem[] = [
+  {
+    id: 'sitrak-benne-blanc', brand: 'SINOTRUK', model: 'SITRAK', body: 'Benne', config: '8×4', color: 'Blanc',
+    photos: [p('sitrak-benne-8x4-profil', 'SINOTRUK SITRAK benne 8×4 blanche, vue de profil')],
+  },
+  {
+    id: 'howo-benne-blanc-8x4', brand: 'SINOTRUK', model: 'HOWO', body: 'Benne', config: '8×4', color: 'Blanc',
+    photos: [p('howo-blanc-8x4-34', 'SINOTRUK HOWO benne 8×4 blanche, vue de trois quarts avant'), p('howo-blanc-8x4-profil', 'SINOTRUK HOWO benne 8×4 blanche, vue de profil')],
+  },
+  {
+    id: 'howo-leger-blanc', brand: 'SINOTRUK', model: 'HOWO léger', body: 'Camion léger', config: 'plateau ridelles', color: 'Blanc',
+    photos: [
+      p('howo-leger-blanc-34', 'Camion léger SINOTRUK HOWO plateau à ridelles blanc, vue de trois quarts'),
+      p('howo-leger-blanc-face', 'Camion léger SINOTRUK HOWO blanc, vue de face'),
+      p('howo-leger-blanc-arriere-34', 'Camion léger SINOTRUK HOWO blanc, plateau vu de trois quarts arrière'),
+      p('howo-leger-blanc-arriere-34b', 'Camion léger SINOTRUK HOWO blanc, autre vue arrière'),
+      p('howo-leger-blanc-arriere', 'Camion léger SINOTRUK HOWO blanc, vue arrière'),
+    ],
+  },
+  {
+    id: 'howo-leger-rouge', brand: 'SINOTRUK', model: 'HOWO léger', body: 'Camion léger', config: 'plateau ridelles', color: 'Rouge',
+    photos: [
+      p('howo-leger-rouge-face', 'Camion léger SINOTRUK HOWO rouge, vue de face'),
+      p('howo-leger-rouge-profil', 'Camion léger SINOTRUK HOWO rouge plateau à ridelles, vue de profil'),
+      p('howo-leger-rouge-profil-g', 'Camion léger SINOTRUK HOWO rouge, profil gauche'),
+      p('howo-leger-rouge-arriere-34', 'Camion léger SINOTRUK HOWO rouge, vue de trois quarts arrière'),
+      p('howo-leger-rouge-arriere', 'Camion léger SINOTRUK HOWO rouge, vue arrière'),
+    ],
+  },
+  {
+    id: 'faw-leger', brand: 'FAW', model: 'Camion léger', body: 'Camion léger', config: 'plateau ridelles', color: 'Blanc',
+    photos: [p('faw-leger-plateau-34', 'Camion léger FAW plateau à ridelles blanc, vue de trois quarts')],
+  },
+  {
+    id: 'shantui-l68k', brand: 'SHANTUI', model: 'L68K', body: 'Engin de chantier', config: 'chargeuse sur pneus', color: 'Jaune',
+    photos: [p('shantui-l68k', 'Chargeuse sur pneus SHANTUI L68K')],
+  },
+  {
+    id: 'shantui-ssl85b', brand: 'SHANTUI', model: 'SSL85B', body: 'Engin de chantier', config: 'chargeuse compacte', color: 'Jaune',
+    photos: [p('shantui-ssl85b', 'Chargeuse compacte SHANTUI SSL85B')],
+  },
+  {
+    id: 'shantui-pelle', brand: 'SHANTUI', model: 'Pelle', body: 'Engin de chantier', config: 'sur chenilles', color: 'Jaune',
+    photos: [p('shantui-pelle', 'Pelle hydraulique sur chenilles SHANTUI')],
+  },
   {
     id: 'howo-benne-blanc', brand: 'SINOTRUK', model: 'HOWO', body: 'Benne', config: '6×4', color: 'Blanc et rouge',
     photos: [p('howo-blanc-34', 'SINOTRUK HOWO benne 6×4 blanc et rouge, vue de trois quarts'), p('howo-blanc-face', 'SINOTRUK HOWO benne blanc et rouge, vue de face')],
@@ -70,7 +114,7 @@ const ITEMS: StockItem[] = [
   },
 ];
 
-const BODY_ORDER = ['Benne', 'Plateau ridelles', 'Tracteur'];
-/** Regroupé par marque, modèle puis carrosserie. */
+const BODY_ORDER = ['Benne', 'Plateau ridelles', 'Camion léger', 'Tracteur', 'Engin de chantier'];
+/** Regroupé par carrosserie, puis marque et modèle. */
 export const STOCK = [...ITEMS].sort((a, b) =>
-  a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model) || BODY_ORDER.indexOf(a.body) - BODY_ORDER.indexOf(b.body));
+  BODY_ORDER.indexOf(a.body) - BODY_ORDER.indexOf(b.body) || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model));

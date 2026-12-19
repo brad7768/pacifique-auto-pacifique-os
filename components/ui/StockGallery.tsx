@@ -5,13 +5,13 @@ import { ArrowRight, Play } from 'lucide-react';
 import { STOCK, type StockItem } from '@/lib/stock';
 import { cn } from '@/lib/cn';
 
-const FILTERS = ['Tous', 'Benne', 'Plateau ridelles', 'Tracteur'] as const;
-const BRANDS = ['Toutes marques', ...Array.from(new Set(STOCK.map((s) => s.brand)))];
+const FILTERS = ['Tous', 'Benne', 'Plateau ridelles', 'Camion léger', 'Tracteur', 'Engin de chantier'] as const;
+const BRANDS = ['Toutes marques', ...Array.from(new Set(STOCK.map((s) => s.brand))).sort()];
 
 function Card({ it }: { it: StockItem }) {
   const [k, setK] = useState(0);
   const ph = it.photos[k];
-  const name = `${it.brand} ${it.model} ${it.body.toLowerCase()} ${it.config}`;
+  const name = [it.brand, it.model, it.body.toLowerCase(), it.config].join(' ');
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-line bg-white">
       <div className="relative aspect-[4/3] overflow-hidden bg-navy-950">
@@ -40,8 +40,8 @@ function Card({ it }: { it: StockItem }) {
       )}
       <div className="flex flex-1 flex-col p-6">
         <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-ink-3">{it.brand}</p>
-        <h3 className="mt-1 font-display text-[26px] font-semibold tracking-[-0.025em] text-navy-900">{it.model} {it.config}</h3>
-        <p className="mt-1 text-[14px] text-ink-2">{it.body} · {it.color}</p>
+        <h3 className="mt-1 font-display text-[26px] font-semibold tracking-[-0.025em] text-navy-900">{it.config.includes('×') ? `${it.model} ${it.config}` : it.model}</h3>
+        <p className="mt-1 text-[14px] text-ink-2">{it.config.includes('×') ? it.body : `${it.body}, ${it.config}`} · {it.color}</p>
         <div className="mt-auto flex items-center justify-between gap-4 pt-6">
           <span className="text-[13px] text-ink-3">Prix sur demande</span>
           <Link href={`/contact/?service=camion&modele=${encodeURIComponent(name)}#devis`} className="link-arrow text-[14px]">Demander un devis <ArrowRight className="h-4 w-4" /></Link>
@@ -62,15 +62,15 @@ export function StockGallery() {
           <div data-reveal>
             <p className="eyebrow">Nos véhicules en images</p>
             <h2 className="h2 mt-4 text-navy-900">Des camions prêts à travailler</h2>
-            <p className="lead mt-5 max-w-xl">Bennes, plateaux et tracteurs SINOTRUK et SHACMAN. Disponibilité, année et prix : sur demande.</p>
+            <p className="lead mt-5 max-w-xl">Bennes, plateaux, camions légers, tracteurs et engins de chantier. Disponibilité, année et prix : sur demande.</p>
           </div>
           <div data-reveal className="flex flex-col gap-2 md:items-end">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Type de carrosserie">
+            <div className="flex flex-wrap gap-2 md:justify-end" role="group" aria-label="Type de carrosserie">
               {FILTERS.map((x) => (
                 <button key={x} type="button" aria-pressed={f === x} onClick={() => setF(x)} className={cn('rounded-full border px-4 py-2 text-[14px] transition', f === x ? 'border-navy-900 bg-navy-900 text-white' : 'border-line bg-white text-ink hover:border-navy-900/40')}>{x}</button>
               ))}
             </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Marque">
+            <div className="flex flex-wrap gap-2 md:justify-end" role="group" aria-label="Marque">
               {BRANDS.map((x) => (
                 <button key={x} type="button" aria-pressed={b === x} onClick={() => setB(x)} className={cn('rounded-full border px-3.5 py-1.5 text-[13px] transition', b === x ? 'border-red bg-red text-white' : 'border-line bg-white text-ink-2 hover:border-red/50')}>{x}</button>
               ))}

@@ -1,0 +1,76 @@
+/**
+ * Véhicules en photo (photos transmises par Pacifique Auto).
+ * Années, kilométrage, état et prix : à confirmer avant de les afficher.
+ */
+export type StockItem = {
+  id: string; brand: string; model: string; body: 'Benne' | 'Plateau ridelles' | 'Tracteur'; config: string; color: string;
+  /** Une entrée avec `video` affiche le clip (src = affiche sans extension). */
+  photos: { src: string; alt: string; video?: string }[]; note?: string;
+};
+
+const p = (name: string, alt: string) => ({ src: `/images/stock/${name}`, alt });
+
+const ITEMS: StockItem[] = [
+  {
+    id: 'howo-benne-blanc', brand: 'SINOTRUK', model: 'HOWO', body: 'Benne', config: '6×4', color: 'Blanc et rouge',
+    photos: [p('howo-blanc-34', 'SINOTRUK HOWO benne 6×4 blanc et rouge, vue de trois quarts'), p('howo-blanc-face', 'SINOTRUK HOWO benne blanc et rouge, vue de face')],
+  },
+  {
+    id: 'howo-benne-vert', brand: 'SINOTRUK', model: 'HOWO', body: 'Benne', config: '8×4', color: 'Vert',
+    photos: [p('howo-vert-8x4', 'SINOTRUK HOWO benne 8×4 verte, vue de trois quarts'), p('howo-vert-blanc-face', 'SINOTRUK HOWO vert et blanc et rouge, vue de face')],
+  },
+  {
+    id: 'howo-benne-gris', brand: 'SINOTRUK', model: 'HOWO', body: 'Benne', config: '6×4', color: 'Gris',
+    photos: [
+      p('howo-gris-benne-34c', 'SINOTRUK HOWO benne 6×4 grise, vue de trois quarts avant'),
+      p('howo-gris-benne-face', 'SINOTRUK HOWO benne grise, vue de face'),
+      p('howo-gris-benne-profil', 'SINOTRUK HOWO benne grise, vue de profil'),
+      p('howo-gris-benne-arriere', 'SINOTRUK HOWO benne grise, vue arrière'),
+      p('howo-gris-benne-arriere-34', 'SINOTRUK HOWO benne grise, vue de trois quarts arrière'),
+      p('howo-gris-benne-34', 'SINOTRUK HOWO benne grise, vue de trois quarts'),
+      p('howo-gris-benne-34b', 'SINOTRUK HOWO benne grise, autre vue de trois quarts'),
+    ],
+  },
+  {
+    id: 'howo-plateau-gris', brand: 'SINOTRUK', model: 'HOWO', body: 'Plateau ridelles', config: '8×4', color: 'Gris',
+    photos: [p('howo-gris-plateau-8x4', 'SINOTRUK HOWO 8×4 plateau à ridelles gris')],
+  },
+  {
+    id: 'sitrak-tracteur', brand: 'SINOTRUK', model: 'SITRAK C7H', body: 'Tracteur', config: '6×4', color: 'Blanc',
+    photos: [
+      p('sitrak-c7h-face', 'Tracteur routier SINOTRUK SITRAK C7H blanc, vue de trois quarts avant'),
+      p('sitrak-c7h-arriere', 'Tracteur SITRAK C7H, vue arrière avec sellette'),
+      { src: '/videos/sitrak-tracteur', alt: 'Vidéo : tour du tracteur SINOTRUK SITRAK blanc', video: '/videos/sitrak-tracteur.mp4' },
+    ],
+  },
+  {
+    id: 'howo-benne-jaune', brand: 'SINOTRUK', model: 'HOWO', body: 'Benne', config: '6×4', color: 'Jaune',
+    photos: [
+      p('howo-jaune-34', 'SINOTRUK HOWO benne 6×4 jaune, vue de trois quarts avant'),
+      p('howo-jaune-face', 'SINOTRUK HOWO benne jaune, vue de face'),
+      p('howo-jaune-arriere-34', 'SINOTRUK HOWO benne jaune, vue de trois quarts arrière'),
+    ],
+  },
+  {
+    id: 'shacman-benne', brand: 'SHACMAN', model: 'F3000', body: 'Benne', config: '8×4', color: 'Orange',
+    photos: [
+      p('shacman-orange-34', 'SHACMAN F3000 benne 8×4 orange, vue de trois quarts avant'),
+      p('shacman-f3000-profil', 'SHACMAN F3000 benne 8×4 orange, vue de profil'),
+      p('shacman-f3000-face', 'SHACMAN F3000 benne orange, vue de face'),
+      p('shacman-orange-arriere-34', 'SHACMAN F3000 benne orange, vue de trois quarts arrière'),
+      p('shacman-orange-arriere', 'SHACMAN F3000 benne orange, vue arrière'),
+    ],
+  },
+  {
+    id: 'shacman-benne-rouge', brand: 'SHACMAN', model: 'F3000', body: 'Benne', config: '8×4', color: 'Rouge',
+    photos: [
+      p('shacman-rouge-34', 'SHACMAN F3000 benne 8×4 rouge, vue de trois quarts avant gauche'),
+      p('shacman-rouge-34-droite', 'SHACMAN F3000 benne 8×4 rouge, vue de trois quarts avant droite'),
+    ],
+  },
+];
+
+const BODY_ORDER = ['Benne', 'Plateau ridelles', 'Tracteur'];
+/** Regroupé par marque, modèle puis carrosserie. */
+export const STOCK = [...ITEMS].sort((a, b) =>
+  a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model) || BODY_ORDER.indexOf(a.body) - BODY_ORDER.indexOf(b.body));

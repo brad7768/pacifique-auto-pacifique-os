@@ -4,6 +4,7 @@ import { ArrowRight, Check, FileText, Landmark, Truck, Wrench } from 'lucide-rea
 import { PageHero } from '@/components/ui/PageHero';
 import { Faq } from '@/components/ui/Faq';
 import { FinalCta } from '@/components/home/Sections';
+import { StockGallery } from '@/components/ui/StockGallery';
 
 export const metadata: Metadata = {
   title: 'Véhicules — camions SINOTRUK, Mercedes-Benz, Volvo, DAF',
@@ -36,10 +37,10 @@ export default function Vehicules() {
         eyebrow="Véhicules"
         title={<>Des camions prêts<br />pour vos chantiers</>}
         lead="Poids lourds neufs sélectionnés pour les conditions du terrain africain, avec financement, pièces et maintenance assurés par la même équipe."
-        image={{ src: '/images/hohan-8x4-1500.webp', alt: 'SINOTRUK HOHAN 8×4 porteur benne' }}
+        image={{ src: '/images/stock/howo-blanc-34.webp', alt: 'SINOTRUK HOWO benne 6×4' }}
       >
         <Link href="/contact/?service=camion#devis" className="btn-primary">Demander un devis <ArrowRight className="h-4 w-4" /></Link>
-        <Link href="#gamme" className="btn-ghost-light">Voir la gamme</Link>
+        <Link href="#stock" className="btn-ghost-light">Voir nos camions</Link>
       </PageHero>
 
       {/* Flagship */}
@@ -64,6 +65,8 @@ export default function Vehicules() {
           </div>
         </div>
       </section>
+
+      <StockGallery />
 
       {/* Lineup */}
       <section id="gamme" className="section scroll-mt-24 bg-paper">

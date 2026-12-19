@@ -17,8 +17,8 @@ export function Hero() {
       {/* image cadrée qui se resserre au défilement */}
       <div className="hero-frame absolute inset-0 overflow-hidden">
         <picture className="hero-photo absolute inset-0 block">
-          <source media="(max-width: 800px)" srcSet="/images/hohan-8x4-800.webp" />
-          <img src="/images/hohan-8x4-1500.webp" alt="Camion benne SINOTRUK HOHAN 8x4" className="anim-kenburns h-full w-full object-cover object-[62%_40%]" fetchPriority="high" />
+          <source media="(max-width: 800px)" srcSet="/images/stock/hero-howo-900.webp" />
+          <img src="/images/stock/hero-howo.webp" alt="Camion benne SINOTRUK HOWO" className="anim-kenburns h-full w-full object-cover object-[60%_55%]" fetchPriority="high" />
         </picture>
         <div className="absolute inset-0 bg-navy-950/35" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-navy-950/60" />

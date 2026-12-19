@@ -20,6 +20,28 @@ sur `/os/*` par `components/layout/PublicChrome.tsx`. Le site public mène à `/
 | `lib/os/search.ts` | Index de la recherche globale |
 | `lib/os/nav.ts` | Navigation et fiches des modules de phase 2 |
 
+## Accès : sur invitation uniquement
+
+Il n'y a pas d'inscription publique. Le modèle (`lib/os/access.tsx`) :
+
+1. **Pacifique Auto crée l'espace client.** Dans la console interne `/os/admin/`, un chargé de compte crée
+   l'organisation (raison sociale, ville, secteur) et invite son premier administrateur.
+2. **L'invité active son compte.** Le lien `/os/invitation/?t=…` (usage unique, 7 jours) montre qui invite,
+   dans quelle organisation et avec quel rôle ; l'invité crée son mot de passe (12 caractères, majuscule,
+   chiffre, caractère spécial), donne son mobile pour la MFA, accepte les conditions et arrive dans son espace.
+3. **Le client invite son équipe.** `/os/settings/users/` : inviter, renvoyer, révoquer, matrice rôles ×
+   modules. Seuls Super Admin, Admin et Operations Manager invitent ; le rôle Super Admin est réservé à
+   Pacifique Auto.
+4. **Connexion.** `/os/login/` n'accepte que les comptes actifs (message clair pour une adresse inconnue,
+   une invitation non acceptée ou un accès révoqué). Un compte membre de plusieurs organisations choisit son
+   espace. Sans session, toute page de l'application renvoie à la connexion.
+5. **Rôles.** 11 rôles (Super Admin → Conducteur) ; la barre latérale n'affiche que les modules du rôle.
+   Une organisation neuve voit un parcours de mise en route au lieu d'un Command Center vide.
+
+En production : Supabase Auth, tables `organisations`, `memberships`, `invitations` (jeton haché, expiration,
+`accepted_at`), politiques RLS par `organisation_id`, et la console interne sur un sous-domaine réservé au
+personnel avec MFA obligatoire.
+
 ## Les deux workflows connectés
 
 1. **Incident freinage** : Alerte → Camion #452 → Diagnostic → WABCO 4721950 → PR-2026-0311 →

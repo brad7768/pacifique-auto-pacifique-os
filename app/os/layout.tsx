@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '@fontsource/inter/700.css';
 import { ScenarioProvider } from '@/lib/os/scenario';
+import { AccessProvider } from '@/lib/os/access';
 
 export const metadata: Metadata = {
   title: { default: 'PacifiqueOS — Operate with Pacifique', template: '%s · PacifiqueOS' },
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function OSLayout({ children }: { children: React.ReactNode }) {
-  return <ScenarioProvider>{children}</ScenarioProvider>;
+  return <AccessProvider><ScenarioProvider>{children}</ScenarioProvider></AccessProvider>;
 }

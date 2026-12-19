@@ -2,10 +2,11 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, CheckCircle2, ChevronDown, ChevronsLeft, Info, LogOut, Menu, RotateCcw, Search, WifiOff, X, XCircle, ClipboardCheck, Truck, Wrench, LayoutGrid } from 'lucide-react';
+import { Bell, CheckCircle2, ChevronDown, ChevronsLeft, Info, LogOut, Menu, RotateCcw, Search, WifiOff, X, XCircle, ClipboardCheck, Truck, Wrench, LayoutGrid, Users } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { OS_NAV } from '@/lib/os/nav';
-import { ORG, USER } from '@/lib/os/data';
+import { useAccess, initials, ROLES } from '@/lib/os/access';
+import { Onboarding } from './onboarding';
 import { useOS } from '@/lib/os/scenario';
 import { alerts, kpis } from '@/lib/os/derive';
 import { search, type Hit } from '@/lib/os/search';
@@ -27,8 +28,10 @@ export function OSMark({ light = true, sub = 'Operate with Pacifique' }: { light
 function Sidebar({ collapsed, onCollapse, mobile, onClose }: { collapsed: boolean; onCollapse: () => void; mobile?: boolean; onClose?: () => void }) {
   const path = usePathname();
   const os = useOS();
-  const openAlerts = alerts(os).length;
-  const approvals = kpis(os).approvals - 6;
+  const demo = useAccess().org?.demo !== false;
+  const openAlerts = demo ? alerts(os).length : 0;
+  const approvals = demo ? kpis(os).approvals - 6 : 0;
+  const acc = useAccess();
   const isActive = (href: string) => path === href || (href !== '/os/procurement/' && href !== '/os/geoaggregates/' && href.length > 5 && path.startsWith(href));
   return (
     <aside className={cn('flex h-full flex-col bg-[#09183A] text-white', mobile ? 'w-[280px]' : collapsed ? 'w-[68px]' : 'w-[240px]')}>
@@ -37,7 +40,7 @@ function Sidebar({ collapsed, onCollapse, mobile, onClose }: { collapsed: boolea
         {mobile && <button onClick={onClose} aria-label="Fermer le menu" className="p-1 text-white/70"><X className="h-5 w-5" /></button>}
       </div>
       <nav className="flex-1 overflow-y-auto px-2.5 py-3 [scrollbar-width:thin]" aria-label="Modules PacifiqueOS">
-        {OS_NAV.map((sec) => (
+        {OS_NAV.filter((sec) => acc.can(sec.section)).map((sec) => (
           <div key={sec.title} className="mb-3">
             {!(collapsed && !mobile) && <p className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/35">{sec.title}</p>}
             {sec.items.map((it) => {
@@ -60,8 +63,8 @@ function Sidebar({ collapsed, onCollapse, mobile, onClose }: { collapsed: boolea
       <div className="shrink-0 border-t border-white/10 p-3">
         {!(collapsed && !mobile) && (
           <Link href="/os/select-organisation/" className="mb-2 flex items-center gap-3 rounded-md bg-white/[0.05] p-2.5 hover:bg-white/[0.08]">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded bg-[#0D2055] text-[11px] font-bold">PF</span>
-            <span className="min-w-0 leading-tight"><span className="block truncate text-[12.5px] font-semibold">{ORG.name}</span><span className="text-[11px] text-white/50">ID {ORG.id}</span></span>
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded bg-[#0D2055] text-[11px] font-bold">{initials(acc.org?.name ?? 'P')}</span>
+            <span className="min-w-0 leading-tight"><span className="block truncate text-[12.5px] font-semibold">{acc.org?.name}</span><span className="text-[11px] text-white/50">ID {acc.org?.id}</span></span>
           </Link>
         )}
         {!mobile && <button onClick={onCollapse} className="flex w-full items-center justify-center gap-2 py-1 text-[11px] text-white/40 hover:text-white" aria-label="Réduire la barre latérale"><ChevronsLeft className={cn('h-4 w-4 transition-transform', collapsed && 'rotate-180')} />{!collapsed && 'v0.9 · vertical slice'}</button>}
@@ -144,7 +147,9 @@ function Toasts() {
 
 function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void }) {
   const os = useOS();
-  const list = alerts(os);
+  const acc = useAccess();
+  const router = useRouter();
+  const list = acc.org?.demo === false ? [] : alerts(os);
   const [bell, setBell] = useState(false);
   const [menu, setMenu] = useState(false);
   const path = usePathname();
@@ -178,11 +183,11 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
             </div>
           )}
         </div>
-        <Link href="/os/select-organisation/" className="hidden h-10 items-center gap-2 rounded-md border border-[#DCE2EE] px-3 text-[13px] font-semibold text-[#09183A] hover:bg-[#F7F9FC] md:flex">{ORG.name}<ChevronDown className="h-4 w-4 text-[#8A96AE]" /></Link>
+        <Link href="/os/select-organisation/" className="hidden h-10 items-center gap-2 rounded-md border border-[#DCE2EE] px-3 text-[13px] font-semibold text-[#09183A] hover:bg-[#F7F9FC] md:flex">{acc.org?.name}<ChevronDown className="h-4 w-4 text-[#8A96AE]" /></Link>
         <div className="relative">
           <button onClick={() => setMenu((m) => !m)} className="flex items-center gap-2.5" aria-label="Menu utilisateur">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#0D2055] text-[13px] font-bold text-white">{USER.initials}</span>
-            <span className="hidden text-left leading-tight lg:block"><span className="block text-[13px] font-semibold text-[#09183A]">{USER.name}</span><span className="text-[11.5px] text-[#5E6B86]">{USER.role}</span></span>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#0D2055] text-[13px] font-bold text-white">{initials(acc.me?.name ?? '?')}</span>
+            <span className="hidden text-left leading-tight lg:block"><span className="block text-[13px] font-semibold text-[#09183A]">{acc.me?.name}</span><span className="text-[11.5px] text-[#5E6B86]">{acc.me && ROLES[acc.me.role].label}</span></span>
           </button>
           {menu && (
             <div className="absolute right-0 top-12 w-64 overflow-hidden rounded-lg border border-[#DCE2EE] bg-white py-1 text-[13px] shadow-[0_20px_50px_-20px_rgba(9,24,58,.4)]">
@@ -190,7 +195,8 @@ function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void
               <button onClick={() => { os.reset(); setMenu(false); }} className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[#09183A] hover:bg-[#F5F8FE]"><RotateCcw className="h-4 w-4" />Réinitialiser le scénario</button>
               <button onClick={() => os.setDegraded(!os.degraded)} className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[#09183A] hover:bg-[#F5F8FE]"><WifiOff className="h-4 w-4" />{os.degraded ? 'Rétablir le réseau' : 'Simuler un réseau dégradé'}</button>
               <div className="my-1 border-t border-[#EEF1F6]" />
-              <Link href="/os/login/" className="flex items-center gap-2.5 px-4 py-2 text-[#09183A] hover:bg-[#F5F8FE]"><LogOut className="h-4 w-4" />Se déconnecter</Link>
+              <Link href="/os/settings/users/" className="flex items-center gap-2.5 px-4 py-2 text-[#09183A] hover:bg-[#F5F8FE]"><Users className="h-4 w-4" />Utilisateurs & invitations</Link>
+              <button onClick={() => { acc.logout(); router.push('/os/login/'); }} className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[#09183A] hover:bg-[#F5F8FE]"><LogOut className="h-4 w-4" />Se déconnecter</button>
               <Link href="/" className="block px-4 py-2 text-[12px] text-[#5E6B86] hover:bg-[#F5F8FE]">← Retour au site Pacifique Auto</Link>
             </div>
           )}
@@ -228,7 +234,11 @@ export function OSShell({ children }: { children: React.ReactNode }) {
   const [drawer, setDrawer] = useState(false);
   const [palette, setPalette] = useState(false);
   const path = usePathname();
+  const acc = useAccess();
+  const router = useRouter();
   useEffect(() => setDrawer(false), [path]);
+  // Pas de session active : retour à la connexion (l'accès se fait uniquement par compte invité).
+  useEffect(() => { if (acc.ready && !acc.me) router.replace('/os/login/'); }, [acc.ready, acc.me, router]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((p) => !p); } if (e.key === '/' && !(e.target as HTMLElement).closest('input,textarea')) { e.preventDefault(); setPalette(true); } };
     window.addEventListener('keydown', k);
@@ -240,7 +250,7 @@ export function OSShell({ children }: { children: React.ReactNode }) {
       {drawer && <div className="fixed inset-0 z-[70] flex lg:hidden"><Sidebar mobile collapsed={false} onCollapse={() => {}} onClose={() => setDrawer(false)} /><button aria-label="Fermer" className="flex-1 bg-[#050E24]/50" onClick={() => setDrawer(false)} /></div>}
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onMenu={() => setDrawer(true)} onSearch={() => setPalette(true)} />
-        <div id="os-main" className="flex-1 overflow-y-auto pb-20 lg:pb-0">{children}</div>
+        <div id="os-main" className="flex-1 overflow-y-auto pb-20 lg:pb-0">{!acc.ready || !acc.me ? null : acc.org && !acc.org.demo && !path.startsWith('/os/settings/users') ? <Onboarding /> : children}</div>
       </div>
       <CommandPalette open={palette} onClose={() => setPalette(false)} />
       <Toasts />

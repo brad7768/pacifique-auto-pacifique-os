@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { BarChart3, Boxes, HardHat, KeyRound, Lock, ShieldCheck, Truck, Wrench } from 'lucide-react';
 import { OSMark } from '@/components/os/shell';
 import { USER } from '@/lib/os/data';
+import { useAccess } from '@/lib/os/access';
 
 export default function Login() {
   const r = useRouter();
@@ -15,16 +16,33 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
 
+  const acc = useAccess();
+  /** Seuls les comptes créés par invitation et activés peuvent se connecter. */
+  const check = (): boolean => {
+    const found = acc.findByEmail(email);
+    if (found.some((m) => m.status === 'active')) return true;
+    if (found.some((m) => m.status === 'invited')) { setErr('Votre invitation n’est pas encore acceptée. Ouvrez le lien reçu par e-mail pour créer votre mot de passe.'); return false; }
+    if (found.some((m) => m.status === 'revoked')) { setErr('Votre accès a été révoqué par l’administrateur de votre organisation.'); return false; }
+    setErr('Aucun compte PacifiqueOS pour cette adresse. L’accès se fait uniquement sur invitation : contactez votre chargé de compte Pacifique Auto ou l’administrateur de votre entreprise.');
+    return false;
+  };
   const submit = (e: React.FormEvent) => {
     e.preventDefault(); setErr('');
     if (!/^\S+@\S+\.\S+$/.test(email)) return setErr('Adresse e-mail invalide.');
     if (pwd.length < 6) return setErr('Mot de passe trop court.');
+    if (!check()) return;
     setBusy(true); setTimeout(() => { setBusy(false); setStep('mfa'); }, 700);
   };
   const verify = (e: React.FormEvent) => {
     e.preventDefault(); setErr('');
     if (!/^\d{6}$/.test(code)) return setErr('Saisissez les 6 chiffres reçus.');
-    setBusy(true); setTimeout(() => r.push('/os/select-organisation/'), 600);
+    const orgs = acc.orgsFor(email);
+    try { sessionStorage.setItem('pacifiqueos.email', email.trim().toLowerCase()); } catch { /* ignore */ }
+    setBusy(true);
+    setTimeout(() => {
+      if (orgs.length === 1) { acc.enter(orgs[0].member.id); r.push('/os/command-center/'); }
+      else r.push('/os/select-organisation/');
+    }, 600);
   };
 
   return (
@@ -45,7 +63,7 @@ export default function Login() {
               {err && <p role="alert" className="mt-4 rounded-md bg-[#FDF2F3] px-3 py-2 text-[12.5px] text-[#8F1019]">{err}</p>}
               <button disabled={busy} className="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#09183A] text-[14px] font-semibold text-white transition hover:bg-[#0D2055] disabled:opacity-60"><Lock className="h-4 w-4" />{busy ? 'Vérification…' : 'Se connecter'}</button>
               <div className="my-5 flex items-center gap-3 text-[11px] uppercase tracking-wider text-[#8A96AE]"><span className="h-px flex-1 bg-[#DCE2EE]" />ou<span className="h-px flex-1 bg-[#DCE2EE]" /></div>
-              <button type="button" onClick={() => setStep('mfa')} className="flex h-11 w-full items-center justify-center gap-2 rounded-md border border-[#D5DCE8] bg-white text-[14px] font-semibold hover:border-[#09183A]/40"><KeyRound className="h-4 w-4" />SSO entreprise (Azure AD / Google)</button>
+              <button type="button" onClick={() => { setErr(''); if (check()) setStep('mfa'); }} className="flex h-11 w-full items-center justify-center gap-2 rounded-md border border-[#D5DCE8] bg-white text-[14px] font-semibold hover:border-[#09183A]/40"><KeyRound className="h-4 w-4" />SSO entreprise (Azure AD / Google)</button>
             </form>
           ) : (
             <form onSubmit={verify} className="mt-10" noValidate>
@@ -57,9 +75,10 @@ export default function Login() {
               <button type="button" onClick={() => setCode('418452')} className="mt-3 w-full text-[12.5px] font-semibold text-[#1A56C4]">Remplir un code de démo</button>
             </form>
           )}
-          <div className="mt-8 flex gap-3 rounded-md border border-[#C9DAF8] bg-[#F1F6FE] p-3.5 text-[12.5px] text-[#163E8C]"><ShieldCheck className="h-5 w-5 shrink-0" /><p><b>Accès sécurisé.</b> Sessions chiffrées, MFA obligatoire pour les rôles d’approbation, journal d’audit sur chaque action.</p></div>
+          <p className="mt-8 text-[12.5px] leading-relaxed text-[#5E6B86]"><b className="text-[#09183A]">Pas encore d’accès ?</b> PacifiqueOS est réservé aux entreprises clientes de Pacifique Auto. Votre chargé de compte crée l’espace de votre entreprise et vous envoie une invitation par e-mail. <Link href="/contact/" className="font-semibold text-[#1A56C4]">Devenir client</Link></p>
+          <div className="mt-4 flex gap-3 rounded-md border border-[#C9DAF8] bg-[#F1F6FE] p-3.5 text-[12.5px] text-[#163E8C]"><ShieldCheck className="h-5 w-5 shrink-0" /><p><b>Accès sécurisé.</b> Sessions chiffrées, MFA obligatoire pour les rôles d’approbation, journal d’audit sur chaque action.</p></div>
         </div>
-        <p className="text-[12px] text-[#8A96AE]">Support 24/7 · +237 696 651 116 · © 2026 Pacifique Auto SARL</p>
+        <p className="flex flex-wrap justify-between gap-2 text-[12px] text-[#8A96AE]"><span>Support 24/7 · +237 696 651 116 · © 2026 Pacifique Auto SARL</span><Link href="/os/admin/" className="hover:text-[#09183A]">Console Pacifique Auto (personnel)</Link></p>
       </div>
       <div className="relative hidden overflow-hidden bg-[#09183A] text-white lg:block">
         <img src="/images/hohan-8x4-1500.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity" />

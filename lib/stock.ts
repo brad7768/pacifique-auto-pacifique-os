@@ -44,6 +44,25 @@ const ITEMS: StockItem[] = [
     photos: [p('faw-leger-plateau-34', 'Camion léger FAW plateau à ridelles blanc, vue de trois quarts')],
   },
   {
+    id: 'liugong-856h', brand: 'LiuGong', model: '856H', body: 'Engin de chantier', config: 'chargeuse sur pneus', color: 'Jaune',
+    photos: [
+      p('liugong-856h-profil', 'Chargeuse sur pneus LiuGong 856H, vue de profil'),
+      p('liugong-856h-face', 'Chargeuse LiuGong 856H, godet au sol, vue avant'),
+      p('liugong-856h-profil-godet', 'Chargeuse LiuGong 856H, godet levé, vue de profil'),
+      p('liugong-856h-arriere-34', 'Chargeuse LiuGong 856H, vue de trois quarts arrière'),
+      p('liugong-856h-arriere-34b', 'Chargeuse LiuGong 856H, autre vue de trois quarts arrière'),
+      p('liugong-856h-arriere-34c', 'Chargeuse LiuGong 856H, vue arrière'),
+      p('liugong-856h-arriere-34d', 'Chargeuse LiuGong 856H, trois quarts arrière droit'),
+      p('liugong-856h-cabine', 'Cabine de la LiuGong 856H : joystick et commandes'),
+      p('liugong-856h-cabine-volant', 'Cabine de la LiuGong 856H : volant et vue avant'),
+      p('liugong-856h-cabine-siege', 'Cabine de la LiuGong 856H : poste de conduite'),
+    ],
+  },
+  {
+    id: 'sdlg-l956f', brand: 'SDLG', model: 'L956F', body: 'Engin de chantier', config: 'chargeuse sur pneus', color: 'Jaune',
+    photos: [p('sdlg-l956f', 'Chargeuse sur pneus SDLG L956F devant un tas de gravier')],
+  },
+  {
     id: 'shantui-l68k', brand: 'SHANTUI', model: 'L68K', body: 'Engin de chantier', config: 'chargeuse sur pneus', color: 'Jaune',
     photos: [p('shantui-l68k', 'Chargeuse sur pneus SHANTUI L68K')],
   },

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 const GROUPS: { title: string; cats: string[]; href: string; cta: string }[] = [
   { title: 'Camions et semi-remorques', cats: ['Camions', 'Semi-remorques', 'Distributeur'], href: '/solutions/vehicules/', cta: 'Voir les véhicules' },
+  { title: 'Engins de chantier', cats: ['Engins'], href: '/solutions/vehicules/#stock', cta: 'Voir les engins' },
   { title: "Pièces d'origine", cats: ['Pièces', 'Essieux'], href: '/solutions/pieces-services/', cta: 'Trouver une pièce' },
   { title: 'Agrégats', cats: ['Agrégats'], href: '/solutions/agregats/', cta: 'Commander des agrégats' },
 ];

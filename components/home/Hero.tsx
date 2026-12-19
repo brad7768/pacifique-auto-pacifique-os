@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowDown } from 'lucide-react';
+import { BRANDS } from '@/lib/content';
 
 /**
  * Accueil : image plein écran, titre monumental, bandeau de repères.
@@ -9,7 +10,7 @@ export function Hero() {
   const facts = [
     { k: 'Depuis', v: '2003' },
     { k: 'Métiers', v: '6' },
-    { k: 'Marques', v: '12' },
+    { k: 'Marques', v: String(BRANDS.length) },
     { k: 'Clients', v: '500+' },
   ];
   return (

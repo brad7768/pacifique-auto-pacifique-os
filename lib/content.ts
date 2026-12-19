@@ -41,6 +41,8 @@ export const BRANDS = [
   { name: 'Volvo', cat: 'Camions' }, { name: 'DAF', cat: 'Camions' }, { name: 'Fruehauf', cat: 'Semi-remorques' },
   { name: 'WABCO', cat: 'Pièces' }, { name: 'MAHLE', cat: 'Pièces' }, { name: 'BPW', cat: 'Essieux' },
   { name: 'Ren-Par', cat: 'Pièces' }, { name: 'RAZEL', cat: 'Agrégats' }, { name: 'CFAO Mobility', cat: 'Distributeur' },
+  { name: 'SHACMAN', cat: 'Camions' }, { name: 'FAW', cat: 'Camions' },
+  { name: 'SHANTUI', cat: 'Engins' }, { name: 'LiuGong', cat: 'Engins' }, { name: 'SDLG', cat: 'Engins' }, { name: 'XCMG', cat: 'Engins' },
 ];
 
 export const REASONS = [

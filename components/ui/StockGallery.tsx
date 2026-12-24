@@ -53,6 +53,7 @@ function Card({ it }: { it: StockItem }) {
           <span className="text-[13px] text-ink-3">Prix sur demande</span>
           <Link href={`/contact/?service=camion&modele=${encodeURIComponent(name)}#devis`} className="link-arrow text-[14px]">Demander un devis <ArrowRight className="h-4 w-4" /></Link>
         </div>
+        <Link href={`/contact/?service=financement&modele=${encodeURIComponent(name)}#devis`} className="mt-3 border-t border-line pt-3 text-[13px] text-ink-2 hover:text-red">Étudier un financement avec Alios Finance, 36 ou 48 mois →</Link>
       </div>
     </article>
   );

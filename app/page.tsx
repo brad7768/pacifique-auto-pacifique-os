@@ -1,3 +1,4 @@
+import { Financing } from '@/components/home/Financing';
 import { Hero } from '@/components/home/Hero';
 import { Materials } from '@/components/home/Materials';
 import { PartsLine } from '@/components/home/PartsLine';
@@ -14,6 +15,7 @@ export default function Home() {
       <PartsLine />
       <TruckViews />
       <TruckDetails />
+      <Financing />
       <Solutions />
       <Chain />
       <Reasons />

@@ -4,6 +4,7 @@ import { ArrowRight, CalendarClock, FileCheck2, Handshake, Wrench } from 'lucide
 import { PageHero } from '@/components/ui/PageHero';
 import { Intro, Features, Steps, FaqSection, RelatedServices } from '@/components/ui/Blocks';
 import { FinalCta } from '@/components/home/Sections';
+import { FinanceSimulator } from '@/components/ui/FinanceSimulator';
 
 export const metadata: Metadata = {
   title: 'Financement de camions avec Alios Finance — 36 ou 48 mois',
@@ -19,7 +20,7 @@ export default function Financement() {
         title={<>Votre camion neuf,<br />financé sur 36 ou 48 mois</>}
         lead="Avec notre partenaire Alios Finance, étalez l'achat de votre poids lourd et préservez votre trésorerie. Nous vous accompagnons de la demande à la livraison."
       >
-        <Link href="/contact/?service=financement#devis" className="btn-primary">Étudier mon financement <ArrowRight className="h-4 w-4" /></Link>
+        <Link href="#simulateur" className="btn-primary">Estimer mon financement <ArrowRight className="h-4 w-4" /></Link>
         <Link href="/solutions/vehicules/" className="btn-ghost-light">Voir les véhicules</Link>
       </PageHero>
 
@@ -32,6 +33,22 @@ export default function Financement() {
         ]}
         points={['Partenaire : Alios Finance', 'Durée de 36 ou 48 mois', 'Dossier accompagné par nos équipes', 'Véhicule et maintenance en une seule offre']}
       />
+
+      <section id="simulateur" className="section scroll-mt-24 bg-paper">
+        <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div data-reveal>
+            <p className="eyebrow">Calculateur indicatif</p>
+            <h2 className="h2 mt-4 text-navy-900">Estimez le montant à financer</h2>
+            <p className="lead mt-5 max-w-md">Indiquez le prix du véhicule, votre apport et la durée. Vous obtenez le montant à financer et une mensualité hors intérêts, puis vous nous envoyez votre demande en un clic.</p>
+            <ul className="mt-8 grid gap-3 text-[15px] text-ink-2">
+              <li>· Durée de 36 ou 48 mois</li>
+              <li>· Dossier préparé avec nos équipes</li>
+              <li>· Décision et taux fixés par Alios Finance</li>
+            </ul>
+          </div>
+          <div data-reveal><FinanceSimulator /></div>
+        </div>
+      </section>
 
       <Features
         eyebrow="Les avantages"
@@ -59,6 +76,8 @@ export default function Financement() {
         { q: 'Avec quel organisme travaillez-vous ?', a: 'Avec Alios Finance, notre partenaire pour le financement des véhicules.' },
         { q: 'Sur quelle durée puis-je financer ?', a: 'Sur 36 ou 48 mois.' },
         { q: 'Quels documents faut-il fournir ?', a: 'La liste dépend de votre situation (entreprise ou particulier). Contactez-nous : nous vous envoyons la liste exacte et vous aidons à la compléter.' },
+        { q: 'Le calculateur donne-t-il ma mensualité exacte ?', a: 'Non. Il indique le montant à financer et une mensualité hors intérêts, assurance et frais. Le taux et les conditions sont communiqués par Alios Finance après étude du dossier.' },
+        { q: 'Quels véhicules puis-je financer ?', a: 'Les camions et engins que nous proposons. Dites-nous lequel vous intéresse : nous vérifions avec Alios Finance et préparons le dossier.' },
         { q: 'Le financement est-il garanti ?', a: "Non, la décision et les conditions appartiennent à Alios Finance après étude du dossier. Notre rôle est de vous aider à présenter un dossier complet." },
       ]} />
 
